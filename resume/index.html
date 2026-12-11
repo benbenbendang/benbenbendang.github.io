@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>孙权 - 网络安全工程师</title>
+  <meta name="description" content="CISP-PTE | 渗透测试 | 红队攻防 | 应急响应实战经验">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #fffcf7;
+    --ink: #2a2a28;
+    --muted: #6b6a64;
+    --line: #ddd6c8;
+    --accent: #3d6b4f;
+    --accent-soft: #e7efe9;
+    --shadow: 0 1px 2px rgba(42, 42, 40, 0.04);
+    --radius: 8px;
+    --max: 880px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.7;
+    font-size: 15px;
+    min-height: 100vh;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container {
+    width: min(var(--max), calc(100% - 40px));
+    margin: 0 auto;
+  }
+
+  header.container {
+    padding: 56px 0 28px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 36px;
+  }
+
+  .name {
+    font-family: "Songti SC", "Noto Serif SC", "SimSun", serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .tagline {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .title {
+    margin-top: 6px;
+    color: var(--accent);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .contact {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .contact span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .phone-icon { width: 16px; height: 16px; opacity: 0.75; }
+
+  main.container { padding-bottom: 64px; }
+
+  section { margin-bottom: 34px; }
+
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 14px;
+    padding-left: 10px;
+    border-left: 3px solid var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .card .role {
+    font-weight: 650;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .card .time {
+    color: var(--muted);
+    font-size: 0.86rem;
+    margin-bottom: 8px;
+  }
+
+  .card .desc {
+    color: var(--ink);
+    font-size: 0.94rem;
+  }
+
+  .simple {
+    list-style: none;
+    padding: 0;
+  }
+
+  .simple li {
+    position: relative;
+    padding-left: 14px;
+    margin: 6px 0;
+    color: var(--ink);
+  }
+
+  .simple li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.7;
+  }
+
+  /* timeline-ish work rows */
+  .timeline-item, .work-item {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+
+  .skills-cloud, .tags, .chip, .pill {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tag, .tag, .chip, .pill, .skill {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    font-size: 0.84rem;
+    border: 1px solid #d5e3d9;
+  }
+
+  .btn, button.gallery-btn, a.button, .proof-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: var(--accent);
+    color: #fff !important;
+    border-radius: 6px;
+    border: none;
+    font-size: 0.9rem;
+    text-decoration: none !important;
+  }
+
+  .btn:hover, button.gallery-btn:hover, a.button:hover, .proof-btn:hover {
+    filter: brightness(0.95);
+  }
+
+  footer {
+    width: min(var(--max), calc(100% - 40px));
+    margin: 0 auto 40px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+
+  /* kill leftover decorative classes if still in DOM */
+  .ambient-shape, .lab-progress, .scanline, .lab-cursor, .timeline-pulse { display: none !important; }
+
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    header.container { padding-top: 36px; }
+    .name { font-size: 2rem; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    .card, .timeline-item, .work-item { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<header class="container">
+    <h1 class="name">孙权</h1>
+    <p class="tagline">电话：17552662452</p>
+    <div class="title">网络安全工程师</div>
+    <div class="contact">
+      <span>
+        <img src="qq.png" alt="电话" class="phone-icon" style="width: 20px; vertical-align: middle;">
+        705304500
+      </span>
+      <span><i class="fas fa-envelope"></i> sunquan0219@gmail.com</span>
+      <span><i class="fas fa-graduation-cap"></i> 南通理工学院 · 计算机科学与技术</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <h2>资质证书</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="role">CISP-PTE</div>
+          <div class="desc">注册信息安全渗透测试工程师<br>CNITSEC2024CISP-PTE******<br>2024.07 – 2027.07</div>
+        </div>
+        <div class="card">
+          <div class="role">信息安全三级工程师</div>
+          <div class="desc">3874321687****<br>2024.09 起 · 长期有效</div>
+        </div>
+        <div class="card">
+          <div class="role">NISP</div>
+          <div class="desc">CNITSEC2023NISP I ******<br>2023.10 起 · 长期有效</div>
+        </div>
+        <div class="card">
+          <div class="role">Web 安全测试职业证书</div>
+          <div class="desc">151003023925320112******<br>2024.01.5 起 · 长期有效</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section>
+      <h2>教育背景与荣誉</h2>
+      <div class="card">
+        <div class="role">南通职业大学 · 专科</div>
+        <div class="time">南通理工学院 · 2021 – 2024</div>
+        <ul class="simple" style="margin-top:20px;">
+          <li>2023 国家奖学金</li>
+          <li>2024 江苏省三好学生</li>
+          <li>2024 南通市优秀学生干部</li>
+          <li>2023 国家励志奖学金</li>
+        </ul>
+      </div>
+      <div style="margin-top: 24px;" class="card">
+        <div class="role">计算机科学与技术 · 本科</div>
+        <div class="time">南通理工学院 · 2024 – 2026</div>
+        <ul class="simple" style="margin-top:20px;">
+          <li>2025 国家励志奖学金</li>
+          <li>2025 本科竞赛奖学金</li>
+          <li>2025 三创大赛二等奖学金</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <section>
+      <h2>工作经历</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="time">2023.06 – 2025.06</div>
+          <div class="role">安服工程师</div>
+          <div class="org">南京米好信息安全有限公司</div>
+          <div class="desc">负责网站漏洞扫描测试、安全报告撰写与技术文章输出</div>
+        </div>
+        <div class="card">
+          <div class="time">2023.09 – 2024.01</div>
+          <div class="role">外聘讲师</div>
+          <div class="org">南通商贸职业技术学院</div>
+          <div class="desc">主讲 Linux 操作系统技术与应用、数据库安全与管理课程</div>
+        </div>
+          <div class="card">
+          <div class="time">2026.03 – 至今</div>
+          <div class="role">网络安全渗透测试工程师</div>
+          <div class="org">江苏明程信息技术有限公司</div>
+          <div class="desc">负责公司对接甲方的设备漏洞任务进行漏扫和渗透测试；负责每月网信办漏洞挖掘上报；代表公司参加无锡市众测活动(每次得分在300以上)；负责小程序漏洞挖掘以及app的AI逆向分析；负责众测活动支撑平台的设计与全栈开发，涵盖任务分发、漏洞提交、审核流转及统计看板等模块；负责漏洞报告审核与复现验证，统筹活动成果汇总</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>代表性项目经验</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="time">2023.06</div>
+          <div class="role">亚运会重保 · 监测研判</div>
+          <div class="desc">
+            <ul class="simple" style="margin: 12px 0 0 0;">
+              <li>对场内资产提供加固建议。</li>
+              <li>对场内外网流量进行监测审计，对可疑流量进行研判，确认是否为攻击流量。</li>
+              <li>对内网流量进行监测，判断是否进行内网攻击，并进行阻断。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="time">2024.04</div>
+          <div class="role">某大数据中心 · 银狐木马处置</div>
+          <div class="desc">攻防期间通过信息收集发现某局信息中心存在 jeecgbootrce，并发现通政务网。攻防期间通过湖南某大学数据系统存在 ue 编辑器文件上传漏洞；攻防期间通过信息收集发现某旅游集团存在用友 nc 任意文件上传，并发现是其业务内网，复现出某领育 rce 获得 0day 分。攻防期间通过信息收集发现其某业局存在 SQL 注入并取得权限；攻防期间通过信息收集发现某医院登录平台存在 SQL 注入并拿下医护数据库。</div>
+        </div>
+        <div class="card">
+          <div class="time">2024.05</div>
+          <div class="role">湖南省湖湘杯红队</div>
+          <div class="desc">攻防期间通过信息收集发现某局信息中心存在 jeecgbootrce，并发现通政务网。攻防期间通过湖南某大学数据系统存在 ue 编辑器文件上传漏洞；攻防期间通过信息收集发现某旅游集团存在用友 nc 任意文件上传，并发现是其业务内网，复现出某领育 rce 获得 0day 分。攻防期间通过信息收集发现其某业局存在 SQL 注入并取得权限；攻防期间通过信息收集发现某医院登录平台存在 SQL 注入并拿下医护数据库。</div>
+        </div>
+        <div class="card">
+          <div class="time">2023.08</div>
+          <div class="role">无锡职业技术学院国培 · 讲师</div>
+          <div class="desc">
+            本次培训面向高校教师，系统讲解网络安全核心知识与实战技能，涵盖以下重点内容：
+            <ul class="simple" style="margin: 12px 0 0 0;">
+              <li>应急响应：Linux/Windows 系统入侵排查、日志分析与溯源取证；</li>
+              <li>渗透测试：Kali 工具链（MSF、Nmap 等）的攻防实战应用；</li>
+              <li>漏洞攻防：SQL 注入原理、攻击手法及防护方案（参数化查询、WAF 等）；</li>
+              <li>防御体系：结合高校场景，提供可落地的安全加固策略与工具包。</li>
+            </ul>
+            特色：通过真实案例教学，帮助教师建立“攻防一体”的安全思维。
+          </div>
+        </div>
+        <div class="card">
+          <div class="time">2025.05</div>
+          <div class="role">甘肃财贸职业技术学院攻防演练 · 红队</div>
+          <div class="desc">通过 C 段扫描发现目标内网存在 UEditor 编辑器漏洞（文件上传/SSRF），同时识别到 3 个 Minio 存储服务存在弱口令及 RCE 漏洞；进一步分析靶站 JS 文件发现未授权 API 接口泄露，经 Fuzz 测试成功挖掘出密码修改接口和管理员账号存储接口（未做权限校验），最终通过篡改管理员凭证实现系统完全接管。整个攻击链展示了从外网信息收集到内网横向渗透，再到权限提升的完整过程，突显了未授权接口、弱口令和敏感信息泄露叠加利用带来的高风险。</div>
+        </div>
+        <div class="card">
+          <div class="time">2025.07 – 2025.08</div>
+          <div class="role">交通银行攻防演练 & 重保 · 监控研判</div>
+          <div class="desc">本次实施通过部署公安一所的 M01 邮件监控系统和 E01 出入网审查设备，实现对邮件通信内容的实时审查与出入网流量的精确过滤，有效防止敏感信息泄露与非法外联。同时结合奇安信天眼（QAX）系统，对全网流量进行深度检测与威胁研判，及时发现异常行为并实施 IP 封禁。同步对网络资产进行审查与维护，定期开展漏洞扫描与安全加固，全面提升网络边界防护和整体安全管控能力。</div>
+        </div>
+        <div class="card">
+          <div class="time">2025.08 – 2025.09</div>
+          <div class="role">交通银行重保 · 监控研判</div>
+          <div class="desc">对生产环境中运行的奇安信网神 VPN 安全网关进行全面的巡检。本次巡检主要内容如下：
+            <ul class="simple" style="margin: 12px 0 0 0;">
+              <li>基础信息</li>
+              <li>基础运行状态</li>
+              <li>维保状态</li>
+              <li>软件版本状态</li>
+              <li>核心功能状态</li>
+              <li>账号和访问限制</li>
+            </ul>
+            在巡检过程中记录产品巡检信息、存在问题，使用户目前遇到的问题可以及时发现、及时响应、及时解决；同时也进行与用户的沟通，提出合理建议，提升用户网络安全防护水平，提高产品服务质量。</div>
+        </div>
+        <div class="card">
+          <div class="time">2024.11-2024-12</div>
+          <div class="role">HarmonyOS智能家居项目开发</div>
+          <div class="desc">基于 HarmonyOS ArkUI 开发智能家居控制 App，实现用户认证、设备绑定与远程操控等功能；后端采用 Spring Boot + MySQL 构建 RESTful API，通过 Nginx 反向代理部署于云服务器，前后端分离架构。</div>
+        </div>
+        <div class="card">
+          <div class="time">2026.03.12—2026.03.24</div>
+          <div class="role">无锡市网络和数据安全专项众测</div>
+          <div class="desc">
+            <ul class="simple" style="margin: 0;">
+              <li>参与无锡市级政务系统网络与数据安全众测专项检查行动，作为授权安全测试选手对指定 IPv4 及域名资产开展全面渗透测试</li>
+              <li>针对 Web 应用挖掘 SQL 注入、文件上传、弱口令、XSS 等高危漏洞，并在授权范围内完成内网渗透测试</li>
+              <li>按平台规范撰写高质量漏洞报告，包含完整复现步骤、截图证明及危害分析，确保报告一次通过审核</li>
+              <li>全程开启录屏软件记录关键操作，严格遵守数据安全与合规要求，未对目标系统造成任何破坏性影响</li>
+              <li>参与资产发现专项，主动上报新增攻击面资产，获得额外积分奖励</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="time">2026.04.13 — 2026.04.24</div>
+          <div class="role">无锡市网络和数据安全众测活动 · 技术主管/漏洞审核员</div>
+          <div class="desc">
+            <ul class="simple" style="margin: 12px 0 0 0;">
+              <li>作为技术主管统筹活动全流程，负责漏洞审核、复现验证、评级与报告质量把关。</li>
+              <li>活动结束后统筹整理成果材料，输出漏洞清单、单位排名、典型案例与总结汇报。</li>
+              <li>全程在授权范围内开展测试与审核，最终排名无锡市第10名（450分+）。</li>
+            </ul>
+          </div>
+        </div>
+<div class="card">
+          <div class="time">2026.03.12—2026.05.18</div>
+          <div class="role">江阴市网络和数据安全众测活动</div>
+          <div class="desc">
+            <ul class="simple" style="margin: 0;">
+              <li>参与江阴市级政务系统网络与数据安全众测专项检查行动，负责活动支撑平台的全栈开发与后期漏洞审核、材料汇总工作。</li>
+              <li>独立完成众测活动支撑平台的设计与开发，涵盖任务分发、漏洞提交、审核流转、统计看板等核心功能模块，保障活动期间系统稳定运行，支撑 N 名选手完成 N+ 个漏洞的全流程管理。</li>
+              <li>负责漏洞报告审核工作，对提交的漏洞进行复现验证、危害评级复核及报告质量把关，确保每份报告具备完整的复现步骤、截图证明及修复建议，统一输出标准。</li>
+              <li>活动结束后统筹整理全部成果材料，包括漏洞清单汇总、单位排名统计分析、典型案例深度复盘、整改意见文档编写及总结汇报 PPT 制作，输出完整的活动成果交付物。</li>
+              <li>全程严格遵守数据安全与合规要求，所有测试及审核操作在授权范围内进行，未对目标系统造成任何破坏性影响。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>竞赛成绩</h2>
+      <div class="card">
+        <ul class="simple">
+          <li>2026第三届“长城杯”网数智安全大赛(防护赛)浙江赛区 — 一等奖</li>
+          <li>江苏省第四届数据安全技术应用职业技能竞赛初赛 — 12名</li>
+          <li>中国移动赋能建功竞赛 — 二等奖</li>
+          <li>长城杯铁人三项网络安全赛项区域赛 — 区一等奖</li>
+          <li>江苏省工业互联网安全大赛 — 省二等奖</li>
+
+          <li>蓝桥杯网络安全大赛省赛一等奖</li>
+          <li>2025年领航杯江苏省第七届青少年网络信息安全应用能力竞赛(本科组)省赛第一名</li>
+          <li>江苏省高等职业院校技能大赛（信息安全评估） — 省赛一等奖</li>
+          <li>第一届 Parloo 杯应急响应 — 特等奖第四名</li>
+          <li>第二届 Parloo 杯应急响应 — 特等奖第七名</li>
+          <li>2024 网鼎杯半决赛（青龙组） — 89 名</li>
+          <li>2025 长城杯网络安全比赛东部赛区 — 第36 名</li>
+          <li>阿里云 CTF 西湖论剑全国赛 — 第 44 名</li>
+          <li>2024年第六届网络空间安全大赛本科组二等奖</li>
+          <li>2022 年金砖国家世界技能大赛三等奖</li>
+          <li>2023 年领航杯江苏省第七届青少年网络信息安全应用能力竞赛(专科组)二等奖</li>
+          <li>2022 年领航杯江苏省第六届青少年网络信息安全应用能力竞赛(专科组)二等奖</li>
+          <li>2022年米好杯春季赛第二期二等奖</li>
+          <li>2022年第四届”米好信安杯”江苏省大学生网络空间安全知识技能大赛二等</li>
+          <li>2025年长城杯浙江赛区第35名-NIT(∠・ω< )⌒★</li>
+          <li>2025年长城杯浙江赛区半决赛第24名-NIT(∠・ω< )⌒★</li>
+
+
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>原创漏洞</h2>
+      <div class="card">
+        <ul class="simple">
+          <li>CNVD-2023-81301 新华三技术有限公司 MPU-100 存在信息泄露漏洞</li>
+          <li>CNVD-2023-90834 山东铜元钢铁格加管理后台存在弱口令漏洞</li>
+          <li>CNVD-2024-09152 Dell Unity 命令注入漏洞</li>
+          <li>CNVD-2026-32517 江阴市数据局数据采集系统存在命令执行漏洞</li>
+          <li>NCC-2026-08583 山水城森林防火指挥系统未授权文件上传漏洞</li>
+          <li>NCC-2026-08522 宜兴市档案史志馆方志数字化平台未授权访问漏洞</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>技术能力</h2>
+      <div class="card">
+        <div class="tags">
+          <span class="tag">Web 渗透测试</span>
+          <span class="tag">内网横向移动</span>
+          <span class="tag">SQL 注入 / XSS / SSRF / RCE</span>
+          <span class="tag">文件上传漏洞利用</span>
+          <span class="tag">应急响应 & 溯源取证</span>
+          <span class="tag">Burp Suite / AWVS / Sqlmap</span>
+          <span class="tag">Cobalt Strike / MSF / 蚁剑</span>
+          <span class="tag">Wireshark 流量分析</span>
+          <span class="tag">Python 脚本开发</span>
+          <span class="tag">CTF & Hack The Box</span>
+          <span class="tag">HarmonyOS APP开发经验</span>
+          <span class="tag">Android APP开发经验</span>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>专业技能</h2>
+      <div class="card">
+        <ul class="simple">
+          <li><strong>Web漏洞：</strong>熟悉 OWASP Top 10 漏洞原理、危害、利用方式及加固方案，具备从漏洞发现到修复的全流程实践能力</li>
+          <li><strong>渗透测试：</strong>熟练掌握常见 Web 漏洞（SQL 注入、XSS、CSRF、文件上传、命令执行等）及主机漏洞利用，能结合业务场景开展渗透测试并输出修复建议</li>
+          <li><strong>中间件漏洞：</strong>熟悉 Nginx、Apache、Tomcat、Redis、WebLogic 等中间件的常见漏洞及复现方法，具备漏洞成因分析与攻击日志溯源能力</li>
+          <li><strong>内网渗透：</strong>掌握 Windows、CentOS、Ubuntu 等平台下的本地提权、凭据抓取、计划任务维权、内网横向移动与域渗透基本流程</li>
+          <li><strong>安全工具：</strong>熟练使用 Burp Suite、Sqlmap、Nmap、MSF、Mimikatz、Wireshark、Nuclei、Cobalt Strike、Fscan、Xray、Goby、Antsword、CrackMapExec、Frp、dirsearch 等主流安全工具</li>
+          <li><strong>脚本开发：</strong>具备 Python 脚本开发能力，可编写用于漏洞验证、信息采集及简单免杀封装的小型辅助工具</li>
+          <li><strong>渗透技术：</strong>熟悉信息收集、ARP 欺骗、WebShell 编写与基础免杀处理、Shell 反弹等渗透测试常用技术手段</li>
+          <li><strong>靶场搭建：</strong>熟练使用 Vulhub 等靶场平台进行漏洞复现，具备独立搭建本地攻防测试环境的能力</li>
+          <li><strong>流量分析：</strong>熟练使用 Wireshark 进行数据包捕获与分析，具备对加密流量及编码数据进行还原与溯源追踪的实践经验</li>
+          <li><strong>CTF 竞赛：</strong>具备多年 CTF 参赛经验，在 Web、Misc 等方向有一定积累，多次取得优秀名次</li>
+          <li><strong>HTB 实战：</strong>在 Hack The Box 平台持续参与实战练习，具备完整的内网渗透流程执行与攻击路径构建能力</li>
+          <li><strong>AI 模型应用与部署：</strong>了解 Claude、OpenAI、Gemini、Grok 等主流大语言模型的 API 调用方式，熟悉 Ollama、LM Studio、Open WebUI 等工具的本地化部署与使用，了解基于 LoRA、QLoRA 对开源模型（如 LLaMA、Qwen、DeepSeek）进行微调的基本流程，能使用 Cursor 等 AI 编程工具辅助日常开发，并尝试将 AI 能力应用于安全报告生成、漏洞辅助分析等场景</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>自我评价</h2>
+      <div class="card">
+        <div class="desc">性格开朗外向，兴趣广泛，善于独立思考与分析问题；具备较强的环境适应能力与抗压能力，能在高强度任务下保持稳定的工作状态。有团队协作意识，服从安排，为人踏实诚信；学习主动性强，持续关注网络安全行业前沿动态与最新漏洞情报，热衷于学习 AI 模型以及 AI 安全的结合，致力于在攻防实战方向稳步积累与成长。</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>个人博客</h2>
+      <div class="card">
+        <ul class="simple">
+          <li>个人网站：<a href="https://www.nbphp.cn" target="_blank" rel="noopener noreferrer">www.nbphp.cn</a></li>
+          <li>Github：<a href="https://github.com/benbenbendang?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/benbenbendang</a></li>
+          <li>CSDN：<a href="https://blog.csdn.net/sunquan705?type=blog" target="_blank" rel="noopener noreferrer">blog.csdn.net/sunquan705</a></li>
+        </ul>
+      </div>
+    </section>
+
+
+  </main>
+
+  <script>
+    // Resume 页面对“代表性项目经验”里的超长描述做轻量分点展示：
+    // - 不改动原始文字，只在前端将分号/句号拆成要点
+    // - 已经包含 ul.simple 的条目不处理，避免重复渲染
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('main.container > section')
+      const target = Array.from(sections).find(s => {
+        const h2 = s.querySelector('h2')
+        return h2 && h2.textContent.trim() === '代表性项目经验'
+      })
+      if (!target) return
+
+      const descEls = target.querySelectorAll('.card .desc')
+      descEls.forEach(desc => {
+        if (desc.querySelector('ul.simple')) return
+
+        const rawText = (desc.textContent || '').replace(/\s+/g, ' ').trim()
+        if (!rawText) return
+
+        // 将中文分号当作句号处理，然后按句号拆分
+        const normalized = rawText.replace(/；/g, '。')
+        const parts = normalized.split('。').map(s => s.trim()).filter(Boolean)
+        if (parts.length <= 1) return
+
+        const ul = document.createElement('ul')
+        ul.className = 'simple'
+        ul.style.margin = '12px 0 0 0'
+
+        // 避免要点过多：保留前 8 条
+        parts.slice(0, 8).forEach(p => {
+          const li = document.createElement('li')
+          li.textContent = p
+          ul.appendChild(li)
+        })
+
+        desc.textContent = ''
+        desc.appendChild(ul)
+      })
+    })
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.card').forEach((card, index) => {
+        card.style.setProperty('--card-index', index)
+      })
+
+      window.addEventListener('pointermove', event => {
+        document.body.style.setProperty('--mx', `${event.clientX}px`)
+        document.body.style.setProperty('--my', `${event.clientY}px`)
+      }, { passive: true })
+    })
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = Array.from(document.querySelectorAll('.card'))
+      const sections = Array.from(document.querySelectorAll('main.container > section'))
+
+      sections.forEach(section => {
+        const pulse = document.createElement('span')
+        pulse.className = 'timeline-pulse'
+        section.appendChild(pulse)
+      })
+
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('is-visible')
+        })
+      }, { threshold: 0.12 })
+
+      cards.forEach(card => {
+        revealObserver.observe(card)
+
+        card.addEventListener('pointermove', event => {
+          const rect = card.getBoundingClientRect()
+          const x = event.clientX - rect.left
+          const y = event.clientY - rect.top
+          const px = x / rect.width - 0.5
+          const py = y / rect.height - 0.5
+          card.classList.add('is-armed')
+          card.style.setProperty('--spot-x', `${x}px`)
+          card.style.setProperty('--spot-y', `${y}px`)
+          card.style.setProperty('--tilt-x', `${(-py * 3.5).toFixed(2)}deg`)
+          card.style.setProperty('--tilt-y', `${(px * 4.5).toFixed(2)}deg`)
+        })
+
+        card.addEventListener('pointerleave', () => {
+          card.classList.remove('is-armed')
+          card.style.setProperty('--tilt-x', '0deg')
+          card.style.setProperty('--tilt-y', '0deg')
+        })
+      })
+
+      const updateScrollState = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        const progress = max > 0 ? (window.scrollY / max) * 100 : 0
+        document.body.style.setProperty('--scroll-progress', `${progress}%`)
+        document.body.style.setProperty('--scan-y', `${18 + progress * 0.64}%`)
+
+        let current = null
+        sections.forEach(section => {
+          const rect = section.getBoundingClientRect()
+          if (rect.top < window.innerHeight * 0.42 && rect.bottom > window.innerHeight * 0.22) current = section
+        })
+        sections.forEach(section => section.classList.toggle('is-current', section === current))
+      }
+
+      updateScrollState()
+      window.addEventListener('scroll', updateScrollState, { passive: true })
+      window.addEventListener('resize', updateScrollState, { passive: true })
+    })
+  </script>
+
+  <footer class="container">
+    <p>孙权 · 网络安全工程师 · 更新于 2026</p>
+  </footer>
+
+</body>
+</html>
