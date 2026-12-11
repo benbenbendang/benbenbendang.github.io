@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>专业网址目录扫描工具用户手册 | BenD</title><meta name="author" content="Benben Dan"><meta name="copyright" content="Benben Dan"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="项目地址：https:&#x2F;&#x2F;github.com&#x2F;benbenbendang&#x2F;WebScan-Pro WebScan Pro - 专业网址目录扫描工具用户手册1. 工具概述与价值主张WebScan Pro 是一款专为安全研究人员和渗透测试工程师设计的高性能网站目录扫描工具。它采用模块化架构设计，结合了强大的多线程扫描引擎与直观的图形用户界面（GUI），旨在帮助用户快速、准确地发现目标网站的隐藏资源、">
+<meta property="og:type" content="article">
+<meta property="og:title" content="专业网址目录扫描工具用户手册">
+<meta property="og:url" content="https://benbenbendang.github.io/2026/02/06/%E4%B8%93%E4%B8%9A%E7%BD%91%E5%9D%80%E7%9B%AE%E5%BD%95%E6%89%AB%E6%8F%8F%E5%B7%A5%E5%85%B7%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/index.html">
+<meta property="og:site_name" content="BenD">
+<meta property="og:description" content="项目地址：https:&#x2F;&#x2F;github.com&#x2F;benbenbendang&#x2F;WebScan-Pro WebScan Pro - 专业网址目录扫描工具用户手册1. 工具概述与价值主张WebScan Pro 是一款专为安全研究人员和渗透测试工程师设计的高性能网站目录扫描工具。它采用模块化架构设计，结合了强大的多线程扫描引擎与直观的图形用户界面（GUI），旨在帮助用户快速、准确地发现目标网站的隐藏资源、">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://benbenbendang.github.io/img/bj/09.webp">
+<meta property="article:published_time" content="2026-02-05T17:45:00.000Z">
+<meta property="article:modified_time" content="2026-02-05T17:47:14.142Z">
+<meta property="article:author" content="Benben Dan">
+<meta property="article:tag" content="网络安全">
+<meta property="article:tag" content="软件开发">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://benbenbendang.github.io/img/bj/09.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "专业网址目录扫描工具用户手册",
+  "url": "https://benbenbendang.github.io/2026/02/06/%E4%B8%93%E4%B8%9A%E7%BD%91%E5%9D%80%E7%9B%AE%E5%BD%95%E6%89%AB%E6%8F%8F%E5%B7%A5%E5%85%B7%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/",
+  "image": "https://benbenbendang.github.io/img/bj/09.webp",
+  "datePublished": "2026-02-05T17:45:00.000Z",
+  "dateModified": "2026-02-05T17:47:14.142Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Benben Dan",
+      "url": "https://benbenbendang.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://benbenbendang.github.io/2026/02/06/%E4%B8%93%E4%B8%9A%E7%BD%91%E5%9D%80%E7%9B%AE%E5%BD%95%E6%89%AB%E6%8F%8F%E5%B7%A5%E5%85%B7%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><meta name="baidu-site-verification" content="codeva-WJhT8sj3hI"/><meta name="msvalidate.01" content="F48817DE29E43EA65CF0D518491CDBD3"/><meta name="google-site-verification" content="nQegXKxlnFI0pUsI2t25lIl5bzySDG0df5AJ_bJYrjM"/><link rel="stylesheet" href="/css/index.css?v=5.5.3"><link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.2/css/all.min.css"><link rel="stylesheet" href="/css/snackbar.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.12.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '专业网址目录扫描工具用户手册',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css?v=20260612-glass"><link rel="stylesheet" href="/css/custom.css?v=20260627-site-assets"><link rel="stylesheet" href="/css/APlayer.min.css"><script src="/js/APlayer.min.js"></script><meta name="generator" content="Hexo 8.1.1"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/img/1.webp);"></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/bj/09.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">BenD</span></a><a class="nav-page-title" href="/"><span class="site-name">专业网址目录扫描工具用户手册</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"></div></nav><div id="post-info"><h1 class="post-title">专业网址目录扫描工具用户手册</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-02-05T17:45:00.000Z" title="发表于 2026-02-06 01:45:00">2026-02-06</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-02-05T17:47:14.142Z" title="更新于 2026-02-06 01:47:14">2026-02-06</time></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>项目地址：<a target="_blank" rel="noopener" href="https://github.com/benbenbendang/WebScan-Pro">https://github.com/benbenbendang/WebScan-Pro</a></p>
+<h1 id="WebScan-Pro-专业网址目录扫描工具用户手册"><a href="#WebScan-Pro-专业网址目录扫描工具用户手册" class="headerlink" title="WebScan Pro - 专业网址目录扫描工具用户手册"></a>WebScan Pro - 专业网址目录扫描工具用户手册</h1><h2 id="1-工具概述与价值主张"><a href="#1-工具概述与价值主张" class="headerlink" title="1. 工具概述与价值主张"></a>1. 工具概述与价值主张</h2><p><strong>WebScan Pro</strong> 是一款专为安全研究人员和渗透测试工程师设计的高性能网站目录扫描工具。它采用模块化架构设计，结合了强大的多线程扫描引擎与直观的图形用户界面（GUI），旨在帮助用户快速、准确地发现目标网站的隐藏资源、未授权访问接口及敏感文件。</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/02/06/bLvYgajnStB2kuO.png" alt="image-20260206013816863"></p>
+<h3 id="核心价值"><a href="#核心价值" class="headerlink" title="核心价值"></a>核心价值</h3><ul>
+<li><strong>高效发现</strong>：基于连接池技术的多线程并发扫描，大幅提升扫描速度。</li>
+<li><strong>灵活易用</strong>：同时提供专业的命令行（CLI）模式和现代化的图形界面（GUI），满足不同场景需求。</li>
+<li><strong>智能监控</strong>：实时可视化展示扫描进度、状态码分布及网络响应情况。</li>
+<li><strong>国际化支持</strong>：内置中英文双语界面，一键切换，打破语言障碍。</li>
+</ul>
+<hr>
+<h2 id="2-系统要求与安装部署步骤"><a href="#2-系统要求与安装部署步骤" class="headerlink" title="2. 系统要求与安装部署步骤"></a>2. 系统要求与安装部署步骤</h2><h3 id="2-1-系统环境要求"><a href="#2-1-系统环境要求" class="headerlink" title="2.1 系统环境要求"></a>2.1 系统环境要求</h3><ul>
+<li><strong>操作系统</strong>：Windows 10&#x2F;11, macOS, Linux (Ubuntu&#x2F;CentOS等)</li>
+<li><strong>运行环境</strong>：Python 3.6 及以上版本</li>
+<li><strong>依赖库</strong>：PyQt6, requests, rich, colorama</li>
+</ul>
+<h3 id="2-2-安装部署指南"><a href="#2-2-安装部署指南" class="headerlink" title="2.2 安装部署指南"></a>2.2 安装部署指南</h3><ol>
+<li><p><strong>获取源代码</strong><br>将项目下载或解压至本地目录：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 假设项目位于 webscan 目录</span></span><br><span class="line"><span class="built_in">cd</span> webscan</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>安装依赖包</strong><br>使用 pip 安装所需的 Python 第三方库：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install -r requirements.txt</span><br></pre></td></tr></table></figure>
+
+<p><em>注：如果下载速度较慢，建议配置国内镜像源。</em></p>
+</li>
+<li><p><strong>验证安装</strong><br>运行以下命令查看帮助信息，确认环境正常：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python webscan.py --<span class="built_in">help</span></span><br></pre></td></tr></table></figure></li>
+</ol>
+<hr>
+<h2 id="3-功能模块详解"><a href="#3-功能模块详解" class="headerlink" title="3. 功能模块详解"></a>3. 功能模块详解</h2><h3 id="3-1-扫描引擎核心"><a href="#3-1-扫描引擎核心" class="headerlink" title="3.1 扫描引擎核心"></a>3.1 扫描引擎核心</h3><p>采用 <code>ThreadPoolExecutor</code> 实现并发控制，配合 <code>requests.Session</code> 复用 TCP 连接，显著降低握手开销。</p>
+<ul>
+<li><strong>智能重试</strong>：网络波动时自动重试（默认3次）。</li>
+<li><strong>WAF 绕过辅助</strong>：支持随机 User-Agent 切换和请求延时设置。</li>
+</ul>
+<h3 id="3-2-图形化交互界面-GUI"><a href="#3-2-图形化交互界面-GUI" class="headerlink" title="3.2 图形化交互界面 (GUI)"></a>3.2 图形化交互界面 (GUI)</h3><p>基于 PyQt6 开发的现代化界面，功能分区清晰：</p>
+<ul>
+<li><strong>配置区</strong>：快速设置 URL、字典、线程数等参数。</li>
+<li><strong>控制区</strong>：支持 <strong>开始</strong>、<strong>暂停</strong>、<strong>恢复</strong> 和 <strong>停止</strong> 操作。</li>
+<li><strong>结果区</strong>：实时表格显示发现的路径，不同状态码（200&#x2F;300&#x2F;400）使用红绿黄三色区分。</li>
+</ul>
+<h3 id="3-3-字典管理系统"><a href="#3-3-字典管理系统" class="headerlink" title="3.3 字典管理系统"></a>3.3 字典管理系统</h3><ul>
+<li><strong>多字典组合</strong>：支持同时加载多个 TXT 字典文件。</li>
+<li><strong>预置字典</strong>：<ul>
+<li><code>common_dirs.txt</code>: 常用目录（admin, backup, api…）</li>
+<li><code>common_files.txt</code>: 敏感文件（config.php, .git…）</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-4-状态码过滤与日志"><a href="#3-4-状态码过滤与日志" class="headerlink" title="3.4 状态码过滤与日志"></a>3.4 状态码过滤与日志</h3><ul>
+<li><strong>灵活过滤</strong>：支持 “仅2xx”、”2xx与3xx” 或自定义状态码过滤。</li>
+<li><strong>自动报告</strong>：扫描结束后自动生成 <code>logs/report_YYYYMMDD.txt</code>，包含统计摘要和详细结果。</li>
+</ul>
+<hr>
+<h2 id="4-标准使用流程与最佳实践"><a href="#4-标准使用流程与最佳实践" class="headerlink" title="4. 标准使用流程与最佳实践"></a>4. 标准使用流程与最佳实践</h2><h3 id="4-1-图形界面（GUI）模式（推荐）"><a href="#4-1-图形界面（GUI）模式（推荐）" class="headerlink" title="4.1 图形界面（GUI）模式（推荐）"></a>4.1 图形界面（GUI）模式（推荐）</h3><p>适用于日常操作和结果分析。</p>
+<ol>
+<li><p><strong>启动程序</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python webscan_gui.py</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><strong>配置参数</strong>：</p>
+<ul>
+<li>输入 <strong>Target URL</strong> (如 <code>http://example.com</code>)。</li>
+<li>点击 <strong>Select Dictionaries</strong> 选择一个或多个字典。</li>
+<li>根据网络状况调整 <strong>Threads</strong> (推荐 50-100) 和 <strong>Timeout</strong>。</li>
+</ul>
+</li>
+<li><p><strong>执行扫描</strong>：点击 <strong>Start Scan</strong>。</p>
+</li>
+<li><p><strong>实时监控</strong>：观察进度条和结果表格，必要时点击 <strong>Pause</strong> 暂停。</p>
+</li>
+<li><p><strong>查看报告</strong>：扫描完成后，日志窗口会提示报告保存路径。</p>
+</li>
+</ol>
+<h3 id="4-2-命令行（CLI）模式"><a href="#4-2-命令行（CLI）模式" class="headerlink" title="4.2 命令行（CLI）模式"></a>4.2 命令行（CLI）模式</h3><p>适用于服务器环境或自动化脚本集成。</p>
+<p><strong>基本用法</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python webscan.py -u http://target.com -d dictionary/common_dirs.txt</span><br></pre></td></tr></table></figure>
+
+<p><strong>高级用法</strong>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 指定50线程，超时5秒，启用随机延时0.5秒</span></span><br><span class="line">python webscan.py -u http://target.com -d dictionary/common_dirs.txt,dictionary/common_files.txt -t 50 --<span class="built_in">timeout</span> 5 --delay 0.5</span><br></pre></td></tr></table></figure>
+
+<h3 id="4-3-最佳实践"><a href="#4-3-最佳实践" class="headerlink" title="4.3 最佳实践"></a>4.3 最佳实践</h3><ul>
+<li><strong>避免封禁</strong>：对防护较严的目标，建议将线程数降至 10-20，并设置 <code>Delay</code> 为 1-2 秒。</li>
+<li><strong>精准扫描</strong>：先使用小字典快速探测，发现指纹后再挂载特定的大字典。</li>
+<li><strong>结果验证</strong>：关注 3xx 重定向和 403 禁止访问的路径，往往包含重要信息。</li>
+</ul>
+<hr>
+<h2 id="5-常见问题排查与解决方案"><a href="#5-常见问题排查与解决方案" class="headerlink" title="5. 常见问题排查与解决方案"></a>5. 常见问题排查与解决方案</h2><table>
+<thead>
+<tr>
+<th align="left">问题现象</th>
+<th align="left">可能原因</th>
+<th align="left">解决方案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>GUI 无法启动</strong></td>
+<td align="left">缺少 PyQt6 库或环境不兼容</td>
+<td align="left">运行 <code>pip install PyQt6</code>，确保 Python 版本 &gt;&#x3D; 3.6</td>
+</tr>
+<tr>
+<td align="left"><strong>扫描速度极慢</strong></td>
+<td align="left">目标服务器响应慢或线程数过低</td>
+<td align="left">增加线程数（如 100），或检查网络连接</td>
+</tr>
+<tr>
+<td align="left"><strong>全部返回 Connection Error</strong></td>
+<td align="left">目标无法访问或触发了 WAF</td>
+<td align="left">检查 URL 是否正确，尝试降低速度或更换 IP</td>
+</tr>
+<tr>
+<td align="left"><strong>中文显示乱码</strong></td>
+<td align="left">终端编码设置问题</td>
+<td align="left">确保终端使用 UTF-8 编码，GUI 模式通常无此问题</td>
+</tr>
+<tr>
+<td align="left"><strong>字典加载失败</strong></td>
+<td align="left">字典文件编码非 UTF-8</td>
+<td align="left">确保字典文件为 UTF-8 格式，或在加载时忽略错误</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="6-版本更新记录与兼容性说明"><a href="#6-版本更新记录与兼容性说明" class="headerlink" title="6. 版本更新记录与兼容性说明"></a>6. 版本更新记录与兼容性说明</h2><h3 id="v1-0-0-当前版本"><a href="#v1-0-0-当前版本" class="headerlink" title="v1.0.0 (当前版本)"></a>v1.0.0 (当前版本)</h3><ul>
+<li><strong>发布日期</strong>：2023-10</li>
+<li><strong>主要特性</strong>：<ul>
+<li>完成核心扫描引擎与 CLI&#x2F;GUI 双模式开发。</li>
+<li>实现中英文双语界面切换。</li>
+<li>集成 Rich 终端美化库。</li>
+</ul>
+</li>
+<li><strong>兼容性</strong>：<ul>
+<li>完全兼容 Windows 10&#x2F;11。</li>
+<li>兼容主流 Linux 发行版（需安装图形库支持 GUI）。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="7-技术支持联系方式与贡献指南"><a href="#7-技术支持联系方式与贡献指南" class="headerlink" title="7. 技术支持联系方式与贡献指南"></a>7. 技术支持联系方式与贡献指南</h2><p>本工具由 <strong>Bend</strong> 开发维护。</p>
+<ul>
+<li><strong>官方网站</strong>：<a target="_blank" rel="noopener" href="http://www.nbphp.cn/">www.nbphp.cn</a></li>
+<li><strong>问题反馈</strong>：请通过 GitHub Issues 或邮件联系作者。</li>
+<li><strong>贡献代码</strong>：欢迎提交 Pull Request，包括但不限于新功能开发、Bug 修复及字典补充。</li>
+</ul>
+<h3 id="免责声明"><a href="#免责声明" class="headerlink" title="免责声明"></a>免责声明</h3><p>本工具仅供网络安全从业人员进行<strong>授权测试</strong>或<strong>企业自查</strong>使用。严禁用于任何非授权的非法攻击行为。使用者需自行承担因使用本工具产生的一切法律责任。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://benbenbendang.github.io">Benben Dan</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://benbenbendang.github.io/2026/02/06/%E4%B8%93%E4%B8%9A%E7%BD%91%E5%9D%80%E7%9B%AE%E5%BD%95%E6%89%AB%E6%8F%8F%E5%B7%A5%E5%85%B7%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/">https://benbenbendang.github.io/2026/02/06/%E4%B8%93%E4%B8%9A%E7%BD%91%E5%9D%80%E7%9B%AE%E5%BD%95%E6%89%AB%E6%8F%8F%E5%B7%A5%E5%85%B7%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://benbenbendang.github.io" target="_blank">BenD</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">网络安全</a><a class="post-meta__tags" href="/tags/%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/">软件开发</a></div><div class="post-share"><div class="social-share" data-image="/img/bj/09.webp" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/03/09/BenD%E6%B8%97%E9%80%8F%E5%B7%A5%E5%85%B7%E7%AE%B1/" title="BenD渗透测试工具箱"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/70.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">BenD渗透测试工具箱</div></div><div class="info-2"><div class="info-item-1">注：本工具箱基于One-Fox工具箱改编而来，采用他的ui和管理方法，如若侵权可联系我删除 二次开发作者 Bendan 网址：www.nbphp.cn 项目地址：链接：https://pan.quark.cn/s/dc3817eaca73 提取码：fd21  BenD 渗透测试工具箱使用方法直接双击BenD渗透测试工具箱.vbs即可启动 BenD 渗透测试工具箱展示截图 BenD 渗透测试工具箱一个基于 PyQt6 的本地渗透测试工具集启动器与管理器，聚合常用的信息收集、漏洞扫描、后渗透、免杀、抓包代理、WebShell 管理及网页工具，支持分类管理、模糊搜索、快捷键与主题配置，开箱即用。 功能概览 图形化工具管理：按分类展示，支持添加&#x2F;编辑&#x2F;删除工具 统一启动方式：支持 GUI、命令行、Python、批处理、PowerShell、Java 8&#x2F;11、网页 模糊搜索与权重排序：快速定位常用工具 快捷键绑定：为任意工具设置全局热键，一键启动 个性化设置：主题切换、背景图、退出行为、Python&#x2F;Java 路径 托盘管理与单实例保护：避免重复启...</div></div></div></a><a class="pagination-related" href="/2026/01/31/Autopsy%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/" title="Autopsy的使用方法"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/67.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Autopsy的使用方法</div></div><div class="info-2"><div class="info-item-1">Autopsy的使用方法kali中使用方法 先在终端中启动这个程序，然后会生成一个9999端口的网站，直接点击访问  点击New Case 创建案例  因为原本是英文的，所以直接翻译了，然后这个地方案件名称、描述，调查员姓名（只填a即可）都可以随便填，看你自己，   中译一下，方便查看，直接Add Host添加主机  1. 核心设置项 Host Name（主机名）: 必填项。给这台设备起个名字，比如 host1 或 target_pc。只能包含字母、数字和符号。 Description（描述）: 选填。简单备注一下这台设备是什么，例如“嫌疑人的办公电脑”。  2. 时间与同步设置（对取证非常重要） Time zone（时区）: 选填。如果你知道原设备所在的时区，可以在这里设置（例如 GMT+8）。这能确保你后续在 Timeline（时间线） 分析中看到的是准确的当地时间。 Timeskew Adjustment（时间偏移调整）: 选填。如果原设备的系统时间比准确时间快了或慢了，你可以在这里输入秒数进行补偿（例如快了 10 秒，就填 -10）。  3. 进阶数据库（做 CTF 或常...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2025/12/06/%E5%B1%80%E5%9F%9F%E7%BD%91%E5%AD%98%E6%B4%BB%E4%B8%BB%E6%9C%BA%E6%89%AB%E6%8F%8F%E5%99%A8/" title="局域网主机扫描"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/64.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-06</div><div class="info-item-2">局域网主机扫描</div></div><div class="info-2"><div class="info-item-1">🌐 局域网扫描器 - 开发与使用文档项目地址：https://github.com/benbenbendang/scanner_nmap 1. 项目简介本项目是一个基于 Python 开发的局域网主机扫描工具。它不仅具备强大的网络探测功能，更拥有独特的赛博朋克 (Cyberpunk) 风格图形界面。软件旨在帮助网络管理员或极客用户快速识别当前网段内的存活主机、检测操作系统类型以及开放端口。  2. 功能特性 (Features)🛠 核心功能 网卡自动识别：启动时自动读取系统网络接口信息（IP&#x2F;子网掩码），支持用户下拉选择目标网卡。 ARP 存活扫描：利用 ARP 协议（二层网络）快速、准确地发现同一局域网内的所有在线设备。 操作系统指纹识别：通过发送 ICMP 数据包并分析 TTL（生存时间）值，启发式地判断目标是 Windows、Linux&#x2F;Android 还是网络设备。 端口安全检测：对发现的主机进行常用端口（如 21, 22, 80, 445, 3389 等）扫描，评估开放服务情况。 多线程处理：扫描过程在独立线程中运行，保证界面流畅不卡顿，并提供实...</div></div></div></a><a class="pagination-related" href="/2026/05/21/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%BC%97%E6%B5%8B%E5%B9%B3%E5%8F%B0%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/" title="网络安全众测平台全栈开发"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/42.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-21</div><div class="info-item-2">网络安全众测平台全栈开发</div></div><div class="info-2"><div class="info-item-1">网络安全众测平台全栈开发最近把一个面向安全众测、攻防演练和漏洞审核场景的平台整理并开源了。 项目地址：https://github.com/benbenbendang/wangluoanquan-zhongce-pingtai 这个项目不是一个简单的“漏洞提交页面”，而是把从选手注册、授权资产查看、漏洞提交、风险申报、申诉处理，到管理员审核、评分、公告发布、模板下载、承诺书归档、积分排行和后台导出的一整套流程做成了线上系统。对我来说，这个项目最大的价值，不只是把页面和接口写出来，而是把真实业务流程完整跑通。   一、项目背景在众测和攻防演练场景里，最麻烦的往往不是“发现漏洞”本身，而是后续的流程管理。 如果还是靠 Excel、Word、微信群、邮件和人工汇总去处理选手提交的漏洞、风险和申诉，整个过程会非常割裂：  资产授权范围不好统一维护 漏洞附件和补充材料容易散落 审核进度、驳回原因、评分标准不透明 风险申报和漏洞审核之间缺少关联 管理员需要重复统计、重复导出、重复沟通  所以我做这个平台时，目标很明确：把“众测平台”真正做成一个完整的业务系统，而不是单点功能页面。 二、整体架...</div></div></div></a><a class="pagination-related" href="/2026/08/03/ENScan%20Aurora%20GUI%E5%9B%BE%E5%BD%A2%E5%8C%96/" title="ENScan Aurora GUI图形化"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/21.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-03</div><div class="info-item-2">ENScan Aurora GUI图形化</div></div><div class="info-2"><div class="info-item-1">ENScan AuroraENScan Aurora 是一个基于 Electron 的 Windows 桌面工作台，用来把 ENScan 的核心能力封装成更直观的图形界面。 它适合做这些事：  快速切换数据源 发起单目标查询或批量查询 查看结果文件和任务日志 管理本地 Cookie 和核心程序路径 打包成便携版，直接在 Windows 上运行  下载 Release 页面 便携版 exe 便携版压缩包  界面截图首页：  单目标查询：  设置页：  结果中心：  核心特性 首页快捷查询，一步进入常用任务 单目标查询，支持字段、深度、投资比例、代理等参数 批量任务，支持 TXT 名单导入 多数据源切换 结果中心查看导出文件，支持打开原始文件和结果目录 设置页统一管理核心路径、数据源和 Cookie 本地持久化配置，便携版可直接带走使用  数据源说明当前支持的数据源如下：    缩写 完整名称    aqc 爱企查   tyc 天眼查   kc 快查   rb 风鸟   all 全部查询 &#x2F; 多源聚合   aldzs 阿拉丁（小程序插件）   coolapk 酷安市场   ...</div></div></div></a><a class="pagination-related" href="/2025/05/17/%E7%AC%AC%E4%BA%8C%E5%B1%8A%E2%80%9CParloo%E2%80%9DCTF%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94%E6%8C%91%E6%88%98%E8%B5%9B-%E5%AD%A6%E7%94%9F%E7%BB%84%EF%BC%88CTF%EF%BC%89/" title="第二届“Parloo”CTF应急响应挑战赛-学生组（CTF）"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/33.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-05-17</div><div class="info-item-2">第二届“Parloo”CTF应急响应挑战赛-学生组（CTF）</div></div><div class="info-2"><div class="info-item-1"> title: 第二届Parloo杯CTF应急响应挑战赛date: 2025-05-18 13:23:32categories:  网络安全tags:  ctf  网络安全  应急响应  密码学  python banner_img: &#x2F;img&#x2F;df0fd0ee5e9bd441452f544d6a3b6250.png banner_img_height: 84 banner_mask_alpha: 0.3  Crypto循环锁链12311 0D 19 0E 12 2A 74 42 31 2B 25 00 07 0C 16 3927 21 03 00 28 0D 27 20 26 2C 19 00 0C 3B 04 3922 19 52 44 0D  还原思路简述 加密逻辑猜测 题面提示“每个字节被锁在一个无尽的循环中”，很像典型的环形 XOR： 1c[i] = p[i] ⊕ p[(i+1) mod N]          (0 ≤ i &lt; N)  其中 p 为明文，c 为给出的 37 字节密文。  利用已知前缀定位“起点” 已知 flag 以  1pal...</div></div></div></a><a class="pagination-related" href="/2026/01/20/%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90%E5%92%8CWindows%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94%E7%9A%84%E9%83%A8%E5%88%86%E5%8E%9F%E5%88%9B%E9%A2%98/" title="流量分析和Windows应急响应的部分原创题(含附件)"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/55.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-01-20</div><div class="info-item-2">流量分析和Windows应急响应的部分原创题(含附件)</div></div><div class="info-2"><div class="info-item-1">1.misc，先给一个压缩包伪装加密，然后提供一个图片，图片使用zsteg隐写提示文件分离的压缩包解压密码，然后解压出doro.doc，rodo.doc中藏一个图片，图片下方放入flag 解压密码：GIF_LSB_Ezflag 最终flag{Ctts_get_the_flag!!} 2.使用Windows搭建一个网站，进行应急响应 开机密码：xiaochen112233 2.流量分析应急响应—流量分析 1.hack的IP地址作为flag提交 flag{192.168.20.137} 2.hack访问的端口有哪些？从小到大排序提交，flag{xx,xx,xx,xx} flag{80,433} 3,hack找到的第一个可注入网页名称是什么？ flag{shell.php} 4.hack上传的木马文件名称是什么？ flag{1233.php} 5.hack的木马key是什么？ flag{cmd} 6.靶机的系统版本是多少？hint:只需要写版本号即可 flag{6.1.7601} 7.hack执行的第一个命令是什么？ flag{dir} 8.hack获取的开机密码是多少？ flag{x...</div></div></div></a><a class="pagination-related" href="/2026/01/31/Autopsy%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/" title="Autopsy的使用方法"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/67.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-01-31</div><div class="info-item-2">Autopsy的使用方法</div></div><div class="info-2"><div class="info-item-1">Autopsy的使用方法kali中使用方法 先在终端中启动这个程序，然后会生成一个9999端口的网站，直接点击访问  点击New Case 创建案例  因为原本是英文的，所以直接翻译了，然后这个地方案件名称、描述，调查员姓名（只填a即可）都可以随便填，看你自己，   中译一下，方便查看，直接Add Host添加主机  1. 核心设置项 Host Name（主机名）: 必填项。给这台设备起个名字，比如 host1 或 target_pc。只能包含字母、数字和符号。 Description（描述）: 选填。简单备注一下这台设备是什么，例如“嫌疑人的办公电脑”。  2. 时间与同步设置（对取证非常重要） Time zone（时区）: 选填。如果你知道原设备所在的时区，可以在这里设置（例如 GMT+8）。这能确保你后续在 Timeline（时间线） 分析中看到的是准确的当地时间。 Timeskew Adjustment（时间偏移调整）: 选填。如果原设备的系统时间比准确时间快了或慢了，你可以在这里输入秒数进行补偿（例如快了 10 秒，就填 -10）。  3. 进阶数据库（做 CTF 或常...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/butterfly-icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Benben Dan</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">35</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">37</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/benbenbendang"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/benbenbendang" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">愿诸位道友心境四季如春❤</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#WebScan-Pro-%E4%B8%93%E4%B8%9A%E7%BD%91%E5%9D%80%E7%9B%AE%E5%BD%95%E6%89%AB%E6%8F%8F%E5%B7%A5%E5%85%B7%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C"><span class="toc-number">1.</span> <span class="toc-text">WebScan Pro - 专业网址目录扫描工具用户手册</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-%E5%B7%A5%E5%85%B7%E6%A6%82%E8%BF%B0%E4%B8%8E%E4%BB%B7%E5%80%BC%E4%B8%BB%E5%BC%A0"><span class="toc-number">1.1.</span> <span class="toc-text">1. 工具概述与价值主张</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E4%BB%B7%E5%80%BC"><span class="toc-number">1.1.1.</span> <span class="toc-text">核心价值</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-%E7%B3%BB%E7%BB%9F%E8%A6%81%E6%B1%82%E4%B8%8E%E5%AE%89%E8%A3%85%E9%83%A8%E7%BD%B2%E6%AD%A5%E9%AA%A4"><span class="toc-number">1.2.</span> <span class="toc-text">2. 系统要求与安装部署步骤</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-%E7%B3%BB%E7%BB%9F%E7%8E%AF%E5%A2%83%E8%A6%81%E6%B1%82"><span class="toc-number">1.2.1.</span> <span class="toc-text">2.1 系统环境要求</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-%E5%AE%89%E8%A3%85%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97"><span class="toc-number">1.2.2.</span> <span class="toc-text">2.2 安装部署指南</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-%E5%8A%9F%E8%83%BD%E6%A8%A1%E5%9D%97%E8%AF%A6%E8%A7%A3"><span class="toc-number">1.3.</span> <span class="toc-text">3. 功能模块详解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E6%89%AB%E6%8F%8F%E5%BC%95%E6%93%8E%E6%A0%B8%E5%BF%83"><span class="toc-number">1.3.1.</span> <span class="toc-text">3.1 扫描引擎核心</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E5%9B%BE%E5%BD%A2%E5%8C%96%E4%BA%A4%E4%BA%92%E7%95%8C%E9%9D%A2-GUI"><span class="toc-number">1.3.2.</span> <span class="toc-text">3.2 图形化交互界面 (GUI)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-%E5%AD%97%E5%85%B8%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F"><span class="toc-number">1.3.3.</span> <span class="toc-text">3.3 字典管理系统</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-%E7%8A%B6%E6%80%81%E7%A0%81%E8%BF%87%E6%BB%A4%E4%B8%8E%E6%97%A5%E5%BF%97"><span class="toc-number">1.3.4.</span> <span class="toc-text">3.4 状态码过滤与日志</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E6%A0%87%E5%87%86%E4%BD%BF%E7%94%A8%E6%B5%81%E7%A8%8B%E4%B8%8E%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5"><span class="toc-number">1.4.</span> <span class="toc-text">4. 标准使用流程与最佳实践</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E5%9B%BE%E5%BD%A2%E7%95%8C%E9%9D%A2%EF%BC%88GUI%EF%BC%89%E6%A8%A1%E5%BC%8F%EF%BC%88%E6%8E%A8%E8%8D%90%EF%BC%89"><span class="toc-number">1.4.1.</span> <span class="toc-text">4.1 图形界面（GUI）模式（推荐）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E5%91%BD%E4%BB%A4%E8%A1%8C%EF%BC%88CLI%EF%BC%89%E6%A8%A1%E5%BC%8F"><span class="toc-number">1.4.2.</span> <span class="toc-text">4.2 命令行（CLI）模式</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5"><span class="toc-number">1.4.3.</span> <span class="toc-text">4.3 最佳实践</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E6%8E%92%E6%9F%A5%E4%B8%8E%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88"><span class="toc-number">1.5.</span> <span class="toc-text">5. 常见问题排查与解决方案</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E7%89%88%E6%9C%AC%E6%9B%B4%E6%96%B0%E8%AE%B0%E5%BD%95%E4%B8%8E%E5%85%BC%E5%AE%B9%E6%80%A7%E8%AF%B4%E6%98%8E"><span class="toc-number">1.6.</span> <span class="toc-text">6. 版本更新记录与兼容性说明</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#v1-0-0-%E5%BD%93%E5%89%8D%E7%89%88%E6%9C%AC"><span class="toc-number">1.6.1.</span> <span class="toc-text">v1.0.0 (当前版本)</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-%E6%8A%80%E6%9C%AF%E6%94%AF%E6%8C%81%E8%81%94%E7%B3%BB%E6%96%B9%E5%BC%8F%E4%B8%8E%E8%B4%A1%E7%8C%AE%E6%8C%87%E5%8D%97"><span class="toc-number">1.7.</span> <span class="toc-text">7. 技术支持联系方式与贡献指南</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%8D%E8%B4%A3%E5%A3%B0%E6%98%8E"><span class="toc-number">1.7.1.</span> <span class="toc-text">免责声明</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/10/24/vulnhub-wintermute-1/" title="VulnHub靶机渗透 - WinterMute-1"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/09.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="VulnHub靶机渗透 - WinterMute-1"/></a><div class="content"><a class="title" href="/2026/10/24/vulnhub-wintermute-1/" title="VulnHub靶机渗透 - WinterMute-1">VulnHub靶机渗透 - WinterMute-1</a><time datetime="2026-10-24T09:50:00.000Z" title="发表于 2026-10-24 17:50:00">2026-10-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/24/vulnhub-powergrid-1-0-1/" title="VulnHub靶机渗透 - PowerGrid 1.0.1"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/06.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="VulnHub靶机渗透 - PowerGrid 1.0.1"/></a><div class="content"><a class="title" href="/2026/10/24/vulnhub-powergrid-1-0-1/" title="VulnHub靶机渗透 - PowerGrid 1.0.1">VulnHub靶机渗透 - PowerGrid 1.0.1</a><time datetime="2026-10-24T09:41:00.000Z" title="发表于 2026-10-24 17:41:00">2026-10-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/09/14/%E5%8F%A4%E6%B3%95CTF%E6%89%8B%E8%89%BA%E4%BA%BA/" title="古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/36.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值"/></a><div class="content"><a class="title" href="/2026/09/14/%E5%8F%A4%E6%B3%95CTF%E6%89%8B%E8%89%BA%E4%BA%BA/" title="古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值">古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值</a><time datetime="2026-09-14T03:15:00.000Z" title="发表于 2026-09-14 11:15:00">2026-09-14</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/09/02/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98%E5%BF%83%E5%BE%97/" title="漏洞挖掘心得：从资产收集到报告提交"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/51.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="漏洞挖掘心得：从资产收集到报告提交"/></a><div class="content"><a class="title" href="/2026/09/02/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98%E5%BF%83%E5%BE%97/" title="漏洞挖掘心得：从资产收集到报告提交">漏洞挖掘心得：从资产收集到报告提交</a><time datetime="2026-09-02T01:00:00.000Z" title="发表于 2026-09-02 09:00:00">2026-09-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/03/ENScan%20Aurora%20GUI%E5%9B%BE%E5%BD%A2%E5%8C%96/" title="ENScan Aurora GUI图形化"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/21.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ENScan Aurora GUI图形化"/></a><div class="content"><a class="title" href="/2026/08/03/ENScan%20Aurora%20GUI%E5%9B%BE%E5%BD%A2%E5%8C%96/" title="ENScan Aurora GUI图形化">ENScan Aurora GUI图形化</a><time datetime="2026-08-03T00:53:33.000Z" title="发表于 2026-08-03 08:53:33">2026-08-03</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/wallhaven-k881zd_2560x160.webp);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2023 - 2026 By Benben Dan</span></div><div class="footer_custom_text">Hi!欢迎来到我的博客网站</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.3"></script><script src="/js/main.js?v=5.5.3"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><script src="/js/snackbar.min.js"></script><div class="js-pjax"></div><div id="aplayer-fixed"></div><script src="/js/local-music.js?v=20260826-manual-play"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="/js/canvas-fluttering-ribbon.min.js"></script><script id="click-heart" src="/js/click-heart.min.js" async="async" mobile="false"></script><script src="/js/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script></div></body></html>

@@ -1,0 +1,195 @@
+/* Global glassmorphism polish for Butterfly theme. */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.48);
+  --glass-shadow: 0 16px 42px rgba(31, 38, 52, 0.18);
+  --glass-shadow-hover: 0 22px 56px rgba(31, 38, 52, 0.24);
+  --glass-blur: 16px;
+  --glass-radius: 12px;
+}
+
+[data-theme='dark'] {
+  --glass-bg: rgba(20, 24, 34, 0.62);
+  --glass-bg-strong: rgba(25, 30, 42, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 18px 46px rgba(0, 0, 0, 0.36);
+  --glass-shadow-hover: 0 24px 62px rgba(0, 0, 0, 0.44);
+}
+
+#recent-posts .recent-post-item,
+#aside-content .card-widget,
+#post,
+#page,
+#archive,
+#tag,
+#category,
+.layout > div:first-child:not(.recent-posts):not(.aside-content),
+.pagination-post,
+.relatedPosts,
+#pagination .pagination > *:not(.space),
+#rightside > div > button {
+  border: 1px solid var(--glass-border) !important;
+  background: var(--glass-bg) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+}
+
+#recent-posts .recent-post-item,
+#aside-content .card-widget,
+#post,
+#page,
+#archive,
+#tag,
+#category,
+.layout > div:first-child:not(.recent-posts):not(.aside-content),
+.relatedPosts {
+  border-radius: var(--glass-radius) !important;
+  overflow: hidden;
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    background-color 0.28s ease,
+    border-color 0.28s ease;
+}
+
+#recent-posts .recent-post-item:hover,
+#aside-content .card-widget:hover {
+  background: var(--glass-bg-strong) !important;
+  border-color: rgba(255, 255, 255, 0.62) !important;
+  box-shadow: var(--glass-shadow-hover) !important;
+  transform: translateY(-4px);
+}
+
+[data-theme='dark'] #recent-posts .recent-post-item:hover,
+[data-theme='dark'] #aside-content .card-widget:hover {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+#recent-posts .recent-post-item .post_cover img,
+.pagination-related .cover,
+.relatedPosts-list img,
+#aside-content .aside-list .thumbnail img {
+  transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+#recent-posts .recent-post-item:hover .post_cover img,
+.relatedPosts-list a:hover img,
+#aside-content .aside-list-item:hover .thumbnail img {
+  filter: saturate(1.08) contrast(1.04);
+  transform: scale(1.035);
+}
+
+#recent-posts .recent-post-item .recent-post-info,
+#aside-content .card-widget,
+#post,
+#page,
+#archive,
+#tag,
+#category {
+  color: var(--font-color);
+}
+
+#pagination .pagination {
+  margin-top: clamp(56px, 8vh, 120px);
+  text-align: center;
+}
+
+#pagination .pagination > *:not(.space) {
+  border-radius: 10px !important;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+#pagination .pagination > *:not(.space):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(73, 177, 245, 0.26) !important;
+}
+
+#pagination .page-number.current {
+  border-color: rgba(73, 177, 245, 0.55) !important;
+  background: rgba(73, 177, 245, 0.86) !important;
+  color: #fff !important;
+}
+
+#nav.show {
+  border-bottom: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.68) !important;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+[data-theme='dark'] #nav.show {
+  background: rgba(20, 24, 34, 0.68) !important;
+}
+
+#rightside > div > button {
+  border-radius: 10px !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  background: rgba(73, 177, 245, 0.78) !important;
+  color: #fff !important;
+  transition: transform 0.22s ease, background-color 0.22s ease;
+}
+
+#rightside > div > button:hover {
+  transform: translateY(-2px);
+  background: rgba(73, 177, 245, 0.92) !important;
+}
+
+.aplayer.aplayer-fixed .aplayer-body {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg) !important;
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+@media screen and (max-width: 768px) {
+  :root {
+    --glass-blur: 12px;
+    --glass-radius: 10px;
+  }
+
+  #pagination .pagination {
+    margin-top: 48px;
+  }
+
+  #recent-posts .recent-post-item:hover,
+  #aside-content .card-widget:hover {
+    transform: none;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #recent-posts .recent-post-item,
+  #aside-content .card-widget,
+  #post,
+  #page,
+  #archive,
+  #tag,
+  #category,
+  .layout > div:first-child:not(.recent-posts):not(.aside-content),
+  .relatedPosts,
+  #pagination .pagination > *:not(.space),
+  #rightside > div > button {
+    background: rgba(255, 255, 255, 0.88) !important;
+  }
+
+  [data-theme='dark'] #recent-posts .recent-post-item,
+  [data-theme='dark'] #aside-content .card-widget,
+  [data-theme='dark'] #post,
+  [data-theme='dark'] #page,
+  [data-theme='dark'] #archive,
+  [data-theme='dark'] #tag,
+  [data-theme='dark'] #category,
+  [data-theme='dark'] .layout > div:first-child:not(.recent-posts):not(.aside-content),
+  [data-theme='dark'] .relatedPosts,
+  [data-theme='dark'] #pagination .pagination > *:not(.space),
+  [data-theme='dark'] #rightside > div > button {
+    background: rgba(24, 28, 38, 0.9) !important;
+  }
+}

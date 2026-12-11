@@ -1,0 +1,422 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>网络安全众测平台全栈开发 | BenD</title><meta name="author" content="Benben Dan"><meta name="copyright" content="Benben Dan"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="网络安全众测平台全栈开发最近把一个面向安全众测、攻防演练和漏洞审核场景的平台整理并开源了。 项目地址：https:&#x2F;&#x2F;github.com&#x2F;benbenbendang&#x2F;wangluoanquan-zhongce-pingtai 这个项目不是一个简单的“漏洞提交页面”，而是把从选手注册、授权资产查看、漏洞提交、风险申报、申诉处理，到管理员审核、评分、公告发布、模板下载、承诺书归档、积分排行和后台导出">
+<meta property="og:type" content="article">
+<meta property="og:title" content="网络安全众测平台全栈开发">
+<meta property="og:url" content="https://benbenbendang.github.io/2026/05/21/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%BC%97%E6%B5%8B%E5%B9%B3%E5%8F%B0%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/index.html">
+<meta property="og:site_name" content="BenD">
+<meta property="og:description" content="网络安全众测平台全栈开发最近把一个面向安全众测、攻防演练和漏洞审核场景的平台整理并开源了。 项目地址：https:&#x2F;&#x2F;github.com&#x2F;benbenbendang&#x2F;wangluoanquan-zhongce-pingtai 这个项目不是一个简单的“漏洞提交页面”，而是把从选手注册、授权资产查看、漏洞提交、风险申报、申诉处理，到管理员审核、评分、公告发布、模板下载、承诺书归档、积分排行和后台导出">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://benbenbendang.github.io/img/bj/42.webp">
+<meta property="article:published_time" content="2026-05-21T08:50:00.000Z">
+<meta property="article:modified_time" content="2026-05-21T08:45:30.165Z">
+<meta property="article:author" content="Benben Dan">
+<meta property="article:tag" content="Docker">
+<meta property="article:tag" content="FastAPI">
+<meta property="article:tag" content="Vue3">
+<meta property="article:tag" content="全栈开发">
+<meta property="article:tag" content="网络安全">
+<meta property="article:tag" content="软件开发">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://benbenbendang.github.io/img/bj/42.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "网络安全众测平台全栈开发",
+  "url": "https://benbenbendang.github.io/2026/05/21/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%BC%97%E6%B5%8B%E5%B9%B3%E5%8F%B0%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/",
+  "image": "https://benbenbendang.github.io/img/bj/42.webp",
+  "datePublished": "2026-05-21T08:50:00.000Z",
+  "dateModified": "2026-05-21T08:45:30.165Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Benben Dan",
+      "url": "https://benbenbendang.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://benbenbendang.github.io/2026/05/21/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%BC%97%E6%B5%8B%E5%B9%B3%E5%8F%B0%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><meta name="baidu-site-verification" content="codeva-WJhT8sj3hI"/><meta name="msvalidate.01" content="F48817DE29E43EA65CF0D518491CDBD3"/><meta name="google-site-verification" content="nQegXKxlnFI0pUsI2t25lIl5bzySDG0df5AJ_bJYrjM"/><link rel="stylesheet" href="/css/index.css?v=5.5.3"><link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.2/css/all.min.css"><link rel="stylesheet" href="/css/snackbar.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.12.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '网络安全众测平台全栈开发',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css?v=20260612-glass"><link rel="stylesheet" href="/css/custom.css?v=20260627-site-assets"><link rel="stylesheet" href="/css/APlayer.min.css"><script src="/js/APlayer.min.js"></script><meta name="generator" content="Hexo 8.1.1"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/img/1.webp);"></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/bj/42.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">BenD</span></a><a class="nav-page-title" href="/"><span class="site-name">网络安全众测平台全栈开发</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"></div></nav><div id="post-info"><h1 class="post-title">网络安全众测平台全栈开发</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-05-21T08:50:00.000Z" title="发表于 2026-05-21 16:50:00">2026-05-21</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-05-21T08:45:30.165Z" title="更新于 2026-05-21 16:45:30">2026-05-21</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">网络安全</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="网络安全众测平台全栈开发"><a href="#网络安全众测平台全栈开发" class="headerlink" title="网络安全众测平台全栈开发"></a>网络安全众测平台全栈开发</h1><p>最近把一个面向安全众测、攻防演练和漏洞审核场景的平台整理并开源了。</p>
+<p>项目地址：<a target="_blank" rel="noopener" href="https://github.com/benbenbendang/wangluoanquan-zhongce-pingtai">https://github.com/benbenbendang/wangluoanquan-zhongce-pingtai</a></p>
+<p>这个项目不是一个简单的“漏洞提交页面”，而是把从选手注册、授权资产查看、漏洞提交、风险申报、申诉处理，到管理员审核、评分、公告发布、模板下载、承诺书归档、积分排行和后台导出的一整套流程做成了线上系统。对我来说，这个项目最大的价值，不只是把页面和接口写出来，而是把真实业务流程完整跑通。</p>
+<span id="more"></span>
+
+<h2 id="一、项目背景"><a href="#一、项目背景" class="headerlink" title="一、项目背景"></a>一、项目背景</h2><p>在众测和攻防演练场景里，最麻烦的往往不是“发现漏洞”本身，而是后续的流程管理。</p>
+<p>如果还是靠 Excel、Word、微信群、邮件和人工汇总去处理选手提交的漏洞、风险和申诉，整个过程会非常割裂：</p>
+<ul>
+<li>资产授权范围不好统一维护</li>
+<li>漏洞附件和补充材料容易散落</li>
+<li>审核进度、驳回原因、评分标准不透明</li>
+<li>风险申报和漏洞审核之间缺少关联</li>
+<li>管理员需要重复统计、重复导出、重复沟通</li>
+</ul>
+<p>所以我做这个平台时，目标很明确：把“众测平台”真正做成一个完整的业务系统，而不是单点功能页面。</p>
+<h2 id="二、整体架构"><a href="#二、整体架构" class="headerlink" title="二、整体架构"></a>二、整体架构</h2><p>平台采用前后端分离，并且按角色拆成两套入口：</p>
+<ol>
+<li>选手端：负责注册、登录、看授权资产、提交漏洞、发起风险申报、查看公告、上传承诺书等。</li>
+<li>管理端：负责审核用户、维护资产、审核漏洞和风险、处理申诉、发布公告、导出资料等。</li>
+</ol>
+<p>整体结构如下：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">.</span><br><span class="line">├── backend/           # 选手端 API</span><br><span class="line">├── admin-backend/     # 管理端 API</span><br><span class="line">├── frontend/          # 选手端前端</span><br><span class="line">├── admin-frontend/    # 管理端前端</span><br><span class="line">└── docker-compose.yml # 一键部署</span><br></pre></td></tr></table></figure>
+
+<p>这种拆分方式的好处很直接：</p>
+<ul>
+<li>选手端和管理端权限边界更清晰</li>
+<li>前端页面职责更单一，开发和维护更容易</li>
+<li>后端接口可以按角色拆分，避免一个服务里权限逻辑过于混乱</li>
+<li>后续无论做本地开发还是 Docker 部署，结构都比较规整</li>
+</ul>
+<h2 id="三、技术选型"><a href="#三、技术选型" class="headerlink" title="三、技术选型"></a>三、技术选型</h2><p>这个项目的技术栈没有刻意追求花哨，而是优先选择成熟、稳定、我自己能快速推进业务的方案。</p>
+<h3 id="前端"><a href="#前端" class="headerlink" title="前端"></a>前端</h3><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>技术</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>选手端前端</td>
+<td>Vue 3、Vite、Vue Router、Pinia、Element Plus、Axios</td>
+</tr>
+<tr>
+<td>管理端前端</td>
+<td>Vue 3、Vite、Vue Router、Pinia、Element Plus、Axios</td>
+</tr>
+<tr>
+<td>静态托管</td>
+<td>Nginx</td>
+</tr>
+</tbody></table>
+<h3 id="后端"><a href="#后端" class="headerlink" title="后端"></a>后端</h3><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>技术</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>API 框架</td>
+<td>FastAPI</td>
+</tr>
+<tr>
+<td>服务运行</td>
+<td>Uvicorn</td>
+</tr>
+<tr>
+<td>ORM</td>
+<td>SQLAlchemy 2</td>
+</tr>
+<tr>
+<td>数据库驱动</td>
+<td>PyMySQL</td>
+</tr>
+<tr>
+<td>身份认证</td>
+<td>JWT、python-jose</td>
+</tr>
+<tr>
+<td>密码哈希</td>
+<td>Passlib + bcrypt</td>
+</tr>
+<tr>
+<td>配置管理</td>
+<td>Pydantic Settings</td>
+</tr>
+<tr>
+<td>文件上传</td>
+<td>python-multipart</td>
+</tr>
+</tbody></table>
+<h3 id="数据层"><a href="#数据层" class="headerlink" title="数据层"></a>数据层</h3><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>技术</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数据库</td>
+<td>MySQL 8.0</td>
+</tr>
+<tr>
+<td>附件存储</td>
+<td>本地目录挂载</td>
+</tr>
+<tr>
+<td>部署方式</td>
+<td>Docker Compose</td>
+</tr>
+</tbody></table>
+<p>前端用 Vue 3 + Element Plus，是因为业务后台本身更强调表单、表格、审核流和管理操作，组件生态成熟会省很多时间。后端选 FastAPI，则是看重它在接口定义、数据校验、文档生成和开发效率上的平衡。</p>
+<h2 id="四、核心业务模块"><a href="#四、核心业务模块" class="headerlink" title="四、核心业务模块"></a>四、核心业务模块</h2><p>这个项目的重点其实不在“页面数量”，而在于业务链条是否完整。</p>
+<h3 id="1-选手端"><a href="#1-选手端" class="headerlink" title="1. 选手端"></a>1. 选手端</h3><p>选手端主要覆盖以下流程：</p>
+<ul>
+<li>用户注册、登录与资料维护</li>
+<li>授权资产查看与搜索</li>
+<li>漏洞提交、附件上传、审核状态跟踪</li>
+<li>基于漏洞发起风险申报</li>
+<li>针对漏洞、风险、资产等对象发起申诉</li>
+<li>查看公告、下载模板、上传承诺书</li>
+<li>公司维度排行榜展示</li>
+</ul>
+<p>也就是说，选手从进入平台开始，到最后完成漏洞提报、补充材料、查看审核结果，整个过程都可以在线上闭环完成。</p>
+<h3 id="2-管理端"><a href="#2-管理端" class="headerlink" title="2. 管理端"></a>2. 管理端</h3><p>管理端主要负责流程管控：</p>
+<ul>
+<li>审核新注册用户</li>
+<li>管理授权资产，支持新增、导入、禁用、恢复、导出</li>
+<li>审核漏洞，设置严重等级、奖励分值和驳回原因</li>
+<li>审核风险申报，设置风险类型和风险加分</li>
+<li>处理申诉</li>
+<li>发布公告、上传模板、管理承诺书</li>
+<li>修改管理员账号信息</li>
+</ul>
+<p>这一侧更像一个标准的运营后台，但业务对象不是商品和订单，而是资产、漏洞、风险、申诉和资料归档。</p>
+<h2 id="五、我在这个项目里做的重点"><a href="#五、我在这个项目里做的重点" class="headerlink" title="五、我在这个项目里做的重点"></a>五、我在这个项目里做的重点</h2><p>如果只把它理解成“Vue + FastAPI 的 CRUD 项目”，其实低估了它的难点。这个平台真正花时间的地方，主要有三块。</p>
+<h3 id="1-业务建模"><a href="#1-业务建模" class="headerlink" title="1. 业务建模"></a>1. 业务建模</h3><p>平台里最核心的数据对象包括：</p>
+<ul>
+<li><code>User</code></li>
+<li><code>Asset</code></li>
+<li><code>Vulnerability</code></li>
+<li><code>Risk</code></li>
+<li><code>Appeal</code></li>
+<li><code>Attachment</code></li>
+<li><code>Announcement</code></li>
+<li><code>VulnerabilityTemplate</code></li>
+</ul>
+<p>这些对象之间不是简单平铺关系。比如风险申报需要关联漏洞，申诉又可能针对漏洞、风险或资产发起，附件既可能服务于漏洞证明，也可能用于承诺书归档。把这些关系理顺，后面的接口和前端页面才不会越写越乱。</p>
+<h3 id="2-双端分离"><a href="#2-双端分离" class="headerlink" title="2. 双端分离"></a>2. 双端分离</h3><p>我把选手端和管理端拆成了两套前端、两套后端接口入口。这样做虽然文件更多，但换来的是边界更清晰：</p>
+<ul>
+<li>选手端只处理用户侧操作</li>
+<li>管理端只处理审核和配置</li>
+<li>后续权限扩展时不需要在一个前端里硬塞大量角色分支</li>
+</ul>
+<p>这种方案在真实业务里比“一个后台写完所有页面”更稳，也更容易继续迭代。</p>
+<h3 id="3-部署与运维友好"><a href="#3-部署与运维友好" class="headerlink" title="3. 部署与运维友好"></a>3. 部署与运维友好</h3><p>项目根目录直接提供了 <code>docker-compose.yml</code>，可以一键拉起：</p>
+<ul>
+<li>MySQL</li>
+<li>选手端 API</li>
+<li>管理端 API</li>
+<li>选手端前端</li>
+<li>管理端前端</li>
+</ul>
+<p>同时我把文档也补齐了，包括：</p>
+<ul>
+<li><code>PROJECT_INTRODUCTION.md</code></li>
+<li><code>DOCKER_DEPLOY.md</code></li>
+<li><code>CLOUD_DOCKER_DEPLOY.md</code></li>
+<li><code>MIGRATION_GUIDE.md</code></li>
+</ul>
+<p>这部分看起来不像“代码量”，但其实很关键。很多项目卡死不是因为写不出页面，而是没有把部署、迁移、备份和排障文档梳理出来。</p>
+<h2 id="六、开发和部署体验"><a href="#六、开发和部署体验" class="headerlink" title="六、开发和部署体验"></a>六、开发和部署体验</h2><p>本地开发环境大致如下：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 选手端后端</span></span><br><span class="line"><span class="built_in">cd</span> backend</span><br><span class="line">pip install -r requirements.txt</span><br><span class="line">uvicorn app.main:app --reload --host 0.0.0.0 --port 8001</span><br><span class="line"></span><br><span class="line"><span class="comment"># 管理端后端</span></span><br><span class="line"><span class="built_in">cd</span> admin-backend</span><br><span class="line">pip install -r requirements.txt</span><br><span class="line">uvicorn app.main:app --reload --host 0.0.0.0 --port 8012</span><br><span class="line"></span><br><span class="line"><span class="comment"># 选手端前端</span></span><br><span class="line"><span class="built_in">cd</span> frontend</span><br><span class="line">npm install</span><br><span class="line">npm run dev</span><br><span class="line"></span><br><span class="line"><span class="comment"># 管理端前端</span></span><br><span class="line"><span class="built_in">cd</span> admin-frontend</span><br><span class="line">npm install</span><br><span class="line">npm run dev</span><br></pre></td></tr></table></figure>
+
+<p>如果需要快速部署，也可以直接：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker compose up -d --build</span><br></pre></td></tr></table></figure>
+
+<p>我在这个项目里比较在意的一点，是让本地开发和生产部署的路径尽量一致。这样后面无论是迁移、交接，还是自己二次维护，都不会太痛苦。</p>
+<h2 id="七、这个项目带给我的收获"><a href="#七、这个项目带给我的收获" class="headerlink" title="七、这个项目带给我的收获"></a>七、这个项目带给我的收获</h2><p>做完这个平台之后，我最大的感受是：全栈开发真正考验的，不是你会不会写某个接口、某个页面，而是你能不能把一个业务从头到尾串起来。</p>
+<p>这个项目让我比较系统地把下面这些事情都走了一遍：</p>
+<ul>
+<li>需求拆分和业务流程设计</li>
+<li>前后端接口协作</li>
+<li>用户与管理员双角色权限边界划分</li>
+<li>附件上传、归档和导出</li>
+<li>Docker 化部署和文档整理</li>
+<li>从“能跑”到“能交付”的项目收尾</li>
+</ul>
+<p>如果后面继续迭代，我还会考虑补充这些方向：</p>
+<ul>
+<li>更细粒度的 RBAC 权限控制</li>
+<li>漏洞审核流程的可配置化</li>
+<li>更完善的日志审计</li>
+<li>邮件或短信通知</li>
+<li>更完整的统计报表和大屏展示</li>
+</ul>
+<h2 id="八、总结"><a href="#八、总结" class="headerlink" title="八、总结"></a>八、总结</h2><p>“网络安全众测平台全栈开发”这个项目，对我来说不是单纯堆技术栈，而是一次比较完整的业务系统实践。</p>
+<p>它前面连接的是安全众测、攻防演练、漏洞审核这些真实场景，后面落地的是 Vue 3、FastAPI、MySQL、Docker 这一套工程实现。真正把它做下来之后，我对“业务理解 + 工程实现 + 部署交付”这三件事之间的关系，也有了更直观的认识。</p>
+<p>如果你也在做类似的安全平台、审核后台或者活动管理系统，我觉得这种“双端分离 + 双后端 + Docker 部署 + 文档补齐”的思路，还是挺实用的。</p>
+<p>项目地址再次放一下：</p>
+<p><a target="_blank" rel="noopener" href="https://github.com/benbenbendang/wangluoanquan-zhongce-pingtai">https://github.com/benbenbendang/wangluoanquan-zhongce-pingtai</a></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://benbenbendang.github.io">Benben Dan</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://benbenbendang.github.io/2026/05/21/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%BC%97%E6%B5%8B%E5%B9%B3%E5%8F%B0%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/">https://benbenbendang.github.io/2026/05/21/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%BC%97%E6%B5%8B%E5%B9%B3%E5%8F%B0%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://benbenbendang.github.io" target="_blank">BenD</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">网络安全</a><a class="post-meta__tags" href="/tags/%E8%BD%AF%E4%BB%B6%E5%BC%80%E5%8F%91/">软件开发</a><a class="post-meta__tags" href="/tags/%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91/">全栈开发</a><a class="post-meta__tags" href="/tags/Vue3/">Vue3</a><a class="post-meta__tags" href="/tags/FastAPI/">FastAPI</a><a class="post-meta__tags" href="/tags/Docker/">Docker</a></div><div class="post-share"><div class="social-share" data-image="/img/bj/42.webp" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/06/26/%E7%B3%AF%E7%B3%AF%E4%BE%BF%E5%BD%93%E5%B1%8B-%E6%83%85%E4%BE%A3%E5%B0%8F%E5%B1%8B%E7%82%B9%E8%8F%9C%E5%B0%8F%E7%A8%8B%E5%BA%8F/" title="糯糯便当屋：给情侣用的点菜小程序"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/33.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">糯糯便当屋：给情侣用的点菜小程序</div></div><div class="info-2"><div class="info-item-1">糯糯便当屋是我做的一款微信小程序，最初是一个可爱的点菜系统，后来改造成更适合情侣日常使用的“小屋点菜”工具。 它的想法很简单：如果女朋友或男朋友今天想吃什么，可以像在外面点餐一样打开小程序，选择菜品、饮品或小吃，提交后生成一份模拟订单。做好之后再把订单标记完成，历史订单也会保留下来，方便以后回看。 想体验的话，可以直接在微信里搜索：糯糯便当屋。 适合什么场景 情侣之间日常点菜、点饮品、点小吃 想把“今天吃什么”变得更有仪式感 给两个人的小窝做一个专属菜单 记录做过的菜、完成过的订单 后续根据用户意见继续完善功能  主要功能 可爱的点菜首页，支持分类浏览菜品 菜品详情弹窗，可以选择规格、甜度、冰量等选项 餐篮结算，生成模拟订单 订单状态流转：待接单、制作中、已完成 小屋模块，支持用户提交意见和建议 后台管理，可以查看用户小屋、订单和反馈  界面展示点菜首页 菜品详情 餐篮结算 提交订单 订单已接收 制作中 已完成订单 订单列表 小屋页面 管理后台 后续计划后面会继续优化菜单管理、小屋数据统计、用户反馈处理和更多个性化设置。如果你也想让自己的小屋更有趣，可以先在微信里体验一下，再把想...</div></div></div></a><a class="pagination-related" href="/2026/04/30/CVE-2026-31431-Copy-Fail-Linux%E5%86%85%E6%A0%B8%E6%9C%AC%E5%9C%B0%E6%8F%90%E6%9D%83%E6%BC%8F%E6%B4%9E%E9%A3%8E%E9%99%A9%E4%B8%8E%E7%BC%93%E8%A7%A3/" title="CVE-2026-31431 Copy Fail：Linux 内核本地提权漏洞风险与缓解"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/56.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">CVE-2026-31431 Copy Fail：Linux 内核本地提权漏洞风险与缓解</div></div><div class="info-2"><div class="info-item-1">CVE-2026-31431 Copy Fail：Linux 内核本地提权漏洞风险与缓解2026 年 4 月底，Linux 内核漏洞 CVE-2026-31431 公开披露，研究团队将其命名为 Copy Fail。该漏洞影响 Linux kernel 的 crypto/algif_aead 相关逻辑，攻击者在已经获得本地非特权用户执行权限的情况下，可能通过页面缓存写入链路完成本地提权，最终获得 root 权限。 需要先说明：该漏洞不是远程未授权 RCE，不能让互联网上的攻击者直接登录服务器；但它非常适合作为后渗透阶段的权限提升手段。一旦 Web 服务、CI 任务、容器、Notebook、在线判题、沙箱或普通用户账号被拿到执行权限，风险会明显放大。 exp测试 1234567891011#!/usr/bin/env python3import os as g,zlib,socket as sdef d(x):return bytes.fromhex(x)def c(f,t,c): a=s.socket(38,5,0);a.bind((&quot;aead&quot;,&quot;a...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/02/06/%E4%B8%93%E4%B8%9A%E7%BD%91%E5%9D%80%E7%9B%AE%E5%BD%95%E6%89%AB%E6%8F%8F%E5%B7%A5%E5%85%B7%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/" title="专业网址目录扫描工具用户手册"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/09.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-02-06</div><div class="info-item-2">专业网址目录扫描工具用户手册</div></div><div class="info-2"><div class="info-item-1">项目地址：https://github.com/benbenbendang/WebScan-Pro WebScan Pro - 专业网址目录扫描工具用户手册1. 工具概述与价值主张WebScan Pro 是一款专为安全研究人员和渗透测试工程师设计的高性能网站目录扫描工具。它采用模块化架构设计，结合了强大的多线程扫描引擎与直观的图形用户界面（GUI），旨在帮助用户快速、准确地发现目标网站的隐藏资源、未授权访问接口及敏感文件。  核心价值 高效发现：基于连接池技术的多线程并发扫描，大幅提升扫描速度。 灵活易用：同时提供专业的命令行（CLI）模式和现代化的图形界面（GUI），满足不同场景需求。 智能监控：实时可视化展示扫描进度、状态码分布及网络响应情况。 国际化支持：内置中英文双语界面，一键切换，打破语言障碍。   2. 系统要求与安装部署步骤2.1 系统环境要求 操作系统：Windows 10&#x2F;11, macOS, Linux (Ubuntu&#x2F;CentOS等) 运行环境：Python 3.6 及以上版本 依赖库：PyQt6, requests, rich, col...</div></div></div></a><a class="pagination-related" href="/2025/12/06/%E5%B1%80%E5%9F%9F%E7%BD%91%E5%AD%98%E6%B4%BB%E4%B8%BB%E6%9C%BA%E6%89%AB%E6%8F%8F%E5%99%A8/" title="局域网主机扫描"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/64.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-06</div><div class="info-item-2">局域网主机扫描</div></div><div class="info-2"><div class="info-item-1">🌐 局域网扫描器 - 开发与使用文档项目地址：https://github.com/benbenbendang/scanner_nmap 1. 项目简介本项目是一个基于 Python 开发的局域网主机扫描工具。它不仅具备强大的网络探测功能，更拥有独特的赛博朋克 (Cyberpunk) 风格图形界面。软件旨在帮助网络管理员或极客用户快速识别当前网段内的存活主机、检测操作系统类型以及开放端口。  2. 功能特性 (Features)🛠 核心功能 网卡自动识别：启动时自动读取系统网络接口信息（IP&#x2F;子网掩码），支持用户下拉选择目标网卡。 ARP 存活扫描：利用 ARP 协议（二层网络）快速、准确地发现同一局域网内的所有在线设备。 操作系统指纹识别：通过发送 ICMP 数据包并分析 TTL（生存时间）值，启发式地判断目标是 Windows、Linux&#x2F;Android 还是网络设备。 端口安全检测：对发现的主机进行常用端口（如 21, 22, 80, 445, 3389 等）扫描，评估开放服务情况。 多线程处理：扫描过程在独立线程中运行，保证界面流畅不卡顿，并提供实...</div></div></div></a><a class="pagination-related" href="/2026/01/20/%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90%E5%92%8CWindows%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94%E7%9A%84%E9%83%A8%E5%88%86%E5%8E%9F%E5%88%9B%E9%A2%98/" title="流量分析和Windows应急响应的部分原创题(含附件)"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/55.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-01-20</div><div class="info-item-2">流量分析和Windows应急响应的部分原创题(含附件)</div></div><div class="info-2"><div class="info-item-1">1.misc，先给一个压缩包伪装加密，然后提供一个图片，图片使用zsteg隐写提示文件分离的压缩包解压密码，然后解压出doro.doc，rodo.doc中藏一个图片，图片下方放入flag 解压密码：GIF_LSB_Ezflag 最终flag{Ctts_get_the_flag!!} 2.使用Windows搭建一个网站，进行应急响应 开机密码：xiaochen112233 2.流量分析应急响应—流量分析 1.hack的IP地址作为flag提交 flag{192.168.20.137} 2.hack访问的端口有哪些？从小到大排序提交，flag{xx,xx,xx,xx} flag{80,433} 3,hack找到的第一个可注入网页名称是什么？ flag{shell.php} 4.hack上传的木马文件名称是什么？ flag{1233.php} 5.hack的木马key是什么？ flag{cmd} 6.靶机的系统版本是多少？hint:只需要写版本号即可 flag{6.1.7601} 7.hack执行的第一个命令是什么？ flag{dir} 8.hack获取的开机密码是多少？ flag{x...</div></div></div></a><a class="pagination-related" href="/2026/01/31/Autopsy%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/" title="Autopsy的使用方法"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/67.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-01-31</div><div class="info-item-2">Autopsy的使用方法</div></div><div class="info-2"><div class="info-item-1">Autopsy的使用方法kali中使用方法 先在终端中启动这个程序，然后会生成一个9999端口的网站，直接点击访问  点击New Case 创建案例  因为原本是英文的，所以直接翻译了，然后这个地方案件名称、描述，调查员姓名（只填a即可）都可以随便填，看你自己，   中译一下，方便查看，直接Add Host添加主机  1. 核心设置项 Host Name（主机名）: 必填项。给这台设备起个名字，比如 host1 或 target_pc。只能包含字母、数字和符号。 Description（描述）: 选填。简单备注一下这台设备是什么，例如“嫌疑人的办公电脑”。  2. 时间与同步设置（对取证非常重要） Time zone（时区）: 选填。如果你知道原设备所在的时区，可以在这里设置（例如 GMT+8）。这能确保你后续在 Timeline（时间线） 分析中看到的是准确的当地时间。 Timeskew Adjustment（时间偏移调整）: 选填。如果原设备的系统时间比准确时间快了或慢了，你可以在这里输入秒数进行补偿（例如快了 10 秒，就填 -10）。  3. 进阶数据库（做 CTF 或常...</div></div></div></a><a class="pagination-related" href="/2026/08/03/ENScan%20Aurora%20GUI%E5%9B%BE%E5%BD%A2%E5%8C%96/" title="ENScan Aurora GUI图形化"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/21.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-08-03</div><div class="info-item-2">ENScan Aurora GUI图形化</div></div><div class="info-2"><div class="info-item-1">ENScan AuroraENScan Aurora 是一个基于 Electron 的 Windows 桌面工作台，用来把 ENScan 的核心能力封装成更直观的图形界面。 它适合做这些事：  快速切换数据源 发起单目标查询或批量查询 查看结果文件和任务日志 管理本地 Cookie 和核心程序路径 打包成便携版，直接在 Windows 上运行  下载 Release 页面 便携版 exe 便携版压缩包  界面截图首页：  单目标查询：  设置页：  结果中心：  核心特性 首页快捷查询，一步进入常用任务 单目标查询，支持字段、深度、投资比例、代理等参数 批量任务，支持 TXT 名单导入 多数据源切换 结果中心查看导出文件，支持打开原始文件和结果目录 设置页统一管理核心路径、数据源和 Cookie 本地持久化配置，便携版可直接带走使用  数据源说明当前支持的数据源如下：    缩写 完整名称    aqc 爱企查   tyc 天眼查   kc 快查   rb 风鸟   all 全部查询 &#x2F; 多源聚合   aldzs 阿拉丁（小程序插件）   coolapk 酷安市场   ...</div></div></div></a><a class="pagination-related" href="/2026/01/20/Git%E6%8F%90%E6%9D%83%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%B3%95/" title="Git提权的两种方法"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/61.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-01-20</div><div class="info-item-2">Git提权的两种方法</div></div><div class="info-2"><div class="info-item-1">前提条件 用户需要有通过 sudo 执行 git 命令的权限。 通过 sudo -l 查看权限时，发现 git 命令在允许列表中（无需密码或可提权）。  Git提权方法方法一：利用 git help 命令 检查 sudo 权限  1sudo -l  输出中应包含类似以下内容： 12User tom may run the following commands on DC-2 as root:    (root) NOPASSWD: /usr/bin/git   触发提权执行以下命令，进入 git 的帮助文档界面：  1sudo git help config   进入交互模式执行命令   按 Shift + : 进入 命令模式（类似 vi 的命令行）。 输入以下命令之一，即可获得 root 权限的 shell：  12!/bin/bash    # 直接启动 root shell!&#x27;sh&#x27;         # 启动 root 的 sh shell   退出帮助界面如果命令未立即生效，按 q 退出帮助界面，再执行以下命令：  1sudo git -p help ...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/butterfly-icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Benben Dan</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">35</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">37</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/benbenbendang"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/benbenbendang" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">愿诸位道友心境四季如春❤</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E4%BC%97%E6%B5%8B%E5%B9%B3%E5%8F%B0%E5%85%A8%E6%A0%88%E5%BC%80%E5%8F%91"><span class="toc-number">1.</span> <span class="toc-text">网络安全众测平台全栈开发</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E9%A1%B9%E7%9B%AE%E8%83%8C%E6%99%AF"><span class="toc-number">1.1.</span> <span class="toc-text">一、项目背景</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="toc-number">1.2.</span> <span class="toc-text">二、整体架构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B"><span class="toc-number">1.3.</span> <span class="toc-text">三、技术选型</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%89%8D%E7%AB%AF"><span class="toc-number">1.3.1.</span> <span class="toc-text">前端</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%90%8E%E7%AB%AF"><span class="toc-number">1.3.2.</span> <span class="toc-text">后端</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E5%B1%82"><span class="toc-number">1.3.3.</span> <span class="toc-text">数据层</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%A0%B8%E5%BF%83%E4%B8%9A%E5%8A%A1%E6%A8%A1%E5%9D%97"><span class="toc-number">1.4.</span> <span class="toc-text">四、核心业务模块</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%80%89%E6%89%8B%E7%AB%AF"><span class="toc-number">1.4.1.</span> <span class="toc-text">1. 选手端</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%AE%A1%E7%90%86%E7%AB%AF"><span class="toc-number">1.4.2.</span> <span class="toc-text">2. 管理端</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E6%88%91%E5%9C%A8%E8%BF%99%E4%B8%AA%E9%A1%B9%E7%9B%AE%E9%87%8C%E5%81%9A%E7%9A%84%E9%87%8D%E7%82%B9"><span class="toc-number">1.5.</span> <span class="toc-text">五、我在这个项目里做的重点</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%9A%E5%8A%A1%E5%BB%BA%E6%A8%A1"><span class="toc-number">1.5.1.</span> <span class="toc-text">1. 业务建模</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%8F%8C%E7%AB%AF%E5%88%86%E7%A6%BB"><span class="toc-number">1.5.2.</span> <span class="toc-text">2. 双端分离</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%83%A8%E7%BD%B2%E4%B8%8E%E8%BF%90%E7%BB%B4%E5%8F%8B%E5%A5%BD"><span class="toc-number">1.5.3.</span> <span class="toc-text">3. 部署与运维友好</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E5%BC%80%E5%8F%91%E5%92%8C%E9%83%A8%E7%BD%B2%E4%BD%93%E9%AA%8C"><span class="toc-number">1.6.</span> <span class="toc-text">六、开发和部署体验</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E8%BF%99%E4%B8%AA%E9%A1%B9%E7%9B%AE%E5%B8%A6%E7%BB%99%E6%88%91%E7%9A%84%E6%94%B6%E8%8E%B7"><span class="toc-number">1.7.</span> <span class="toc-text">七、这个项目带给我的收获</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E6%80%BB%E7%BB%93"><span class="toc-number">1.8.</span> <span class="toc-text">八、总结</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/10/24/vulnhub-wintermute-1/" title="VulnHub靶机渗透 - WinterMute-1"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/09.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="VulnHub靶机渗透 - WinterMute-1"/></a><div class="content"><a class="title" href="/2026/10/24/vulnhub-wintermute-1/" title="VulnHub靶机渗透 - WinterMute-1">VulnHub靶机渗透 - WinterMute-1</a><time datetime="2026-10-24T09:50:00.000Z" title="发表于 2026-10-24 17:50:00">2026-10-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/24/vulnhub-powergrid-1-0-1/" title="VulnHub靶机渗透 - PowerGrid 1.0.1"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/06.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="VulnHub靶机渗透 - PowerGrid 1.0.1"/></a><div class="content"><a class="title" href="/2026/10/24/vulnhub-powergrid-1-0-1/" title="VulnHub靶机渗透 - PowerGrid 1.0.1">VulnHub靶机渗透 - PowerGrid 1.0.1</a><time datetime="2026-10-24T09:41:00.000Z" title="发表于 2026-10-24 17:41:00">2026-10-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/09/14/%E5%8F%A4%E6%B3%95CTF%E6%89%8B%E8%89%BA%E4%BA%BA/" title="古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/36.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值"/></a><div class="content"><a class="title" href="/2026/09/14/%E5%8F%A4%E6%B3%95CTF%E6%89%8B%E8%89%BA%E4%BA%BA/" title="古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值">古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值</a><time datetime="2026-09-14T03:15:00.000Z" title="发表于 2026-09-14 11:15:00">2026-09-14</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/09/02/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98%E5%BF%83%E5%BE%97/" title="漏洞挖掘心得：从资产收集到报告提交"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/51.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="漏洞挖掘心得：从资产收集到报告提交"/></a><div class="content"><a class="title" href="/2026/09/02/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98%E5%BF%83%E5%BE%97/" title="漏洞挖掘心得：从资产收集到报告提交">漏洞挖掘心得：从资产收集到报告提交</a><time datetime="2026-09-02T01:00:00.000Z" title="发表于 2026-09-02 09:00:00">2026-09-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/03/ENScan%20Aurora%20GUI%E5%9B%BE%E5%BD%A2%E5%8C%96/" title="ENScan Aurora GUI图形化"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/21.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ENScan Aurora GUI图形化"/></a><div class="content"><a class="title" href="/2026/08/03/ENScan%20Aurora%20GUI%E5%9B%BE%E5%BD%A2%E5%8C%96/" title="ENScan Aurora GUI图形化">ENScan Aurora GUI图形化</a><time datetime="2026-08-03T00:53:33.000Z" title="发表于 2026-08-03 08:53:33">2026-08-03</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/wallhaven-k881zd_2560x160.webp);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2023 - 2026 By Benben Dan</span></div><div class="footer_custom_text">Hi!欢迎来到我的博客网站</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.3"></script><script src="/js/main.js?v=5.5.3"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><script src="/js/snackbar.min.js"></script><div class="js-pjax"></div><div id="aplayer-fixed"></div><script src="/js/local-music.js?v=20260826-manual-play"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="/js/canvas-fluttering-ribbon.min.js"></script><script id="click-heart" src="/js/click-heart.min.js" async="async" mobile="false"></script><script src="/js/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script></div></body></html>

